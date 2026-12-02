@@ -1143,7 +1143,11 @@ const VS_ST=(()=>{const r=VS_R(3);return Array.from({length:26},()=>({y:r()*1080
 const VS_EZ={o:t=>(--t)*t*t+1,i:t=>t*t*t,b:t=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2)}};
 const VS_C=1.2,VS_I=2.0,VS_H=3.6,VS_O=6.4,VS_END=7.0;
 const vsPos=x=>`background-image:url(vs_${x.g}.webp);background-position:${(x.av%5)*25}% ${Math.floor(x.av/5)*100/3}%`;
-const vsLoad=u=>new Promise(r=>{const i=new Image();i.onload=i.onerror=()=>r();i.src=u;if(i.decode)i.decode().then(r,r)});
+const VS_IM={};
+const vsLoad=u=>VS_IM[u]||(VS_IM[u]=new Promise(r=>{const i=new Image();i.onload=()=>{(i.decode?i.decode():Promise.resolve()).then(()=>r(i),()=>r(i))};i.onerror=()=>r(null);i.src=u}));
+const vsCell=(im,x)=>new Promise(r=>{try{const cw=Math.round(im.naturalWidth/5),ch=Math.round(im.naturalHeight/4),c=document.createElement('canvas');c.width=cw;c.height=ch;
+ c.getContext('2d').drawImage(im,(x.av%5)*cw,Math.floor(x.av/5)*ch,cw,ch,0,0,cw,ch);
+ c.toBlob(bl=>{if(!bl)return r(null);const u=URL.createObjectURL(bl),t=new Image();t.onload=()=>(t.decode?t.decode():Promise.resolve()).then(()=>r(u),()=>r(u));t.onerror=()=>r(null);t.src=u},'image/webp',.95)}catch(e){r(null)}});
 function vsFig(){return `<i class="vsg"><u></u></i><i class="vsg"><u></u></i><i class="vsm"><u></u></i>`}
 function vsIntro(A,B,done){
  if(IS_NODE||window.__noVS||document.getElementById('vs')){done();return}
@@ -1175,7 +1179,7 @@ function vsIntro(A,B,done){
  let T=0,t0=0,skipAt=-1,raf=0,fin=false,boltKey=-1;
  const ss=qa('.vss'),ee=qa('.vse'),pk=qa('.vspk'),rg=qa('.vring');
  const fa=q('#vfa'),fb=q('#vfb'),vdiv=q('#vdiv'),vbolt=q('#vbolt'),vvs=q('#vvs'),rays=q('#vrays');
- const finish=()=>{if(fin)return;fin=true;cancelAnimationFrame(raf);removeEventListener('resize',fit);removeEventListener('keydown',kd);root.remove();done()};
+ const finish=()=>{if(fin)return;fin=true;cancelAnimationFrame(raf);removeEventListener('resize',fit);removeEventListener('keydown',kd);root.remove();urls.forEach(u=>URL.revokeObjectURL(u));done()};
  const go=()=>{if(skipAt<0&&T>.8)skipAt=T};root.addEventListener('pointerdown',go);const kd=e=>{if(e.key==='Enter'||e.key===' ')go()};addEventListener('keydown',kd);
  const frame=now=>{
   if(!t0)t0=now;T=(now-t0)/1000;
@@ -1222,8 +1226,9 @@ function vsIntro(A,B,done){
   if(skipAt>=0){blk=Math.max(blk,Math.min(1,(T-skipAt)/.28));if(T-skipAt>=.28){finish();return}}
   q('#vblk').style.opacity=blk;
   raf=requestAnimationFrame(frame)};
- const need=[...new Set([A.g,B.g])].map(g=>vsLoad(`vs_${g}.webp`));
- Promise.race([Promise.all(need),new Promise(r=>setTimeout(r,8000))]).then(()=>{if(!fin)raf=requestAnimationFrame(frame)});
+ const urls=[];
+ const prep=async()=>{for(const [id,x] of [['#vfa',A],['#vfb',B]]){const im=await vsLoad(`vs_${x.g}.webp`);const u=im&&await vsCell(im,x);if(u){urls.push(u);qa(id+' u').forEach(e=>e.style.cssText=`background-image:url(${u});background-position:0 0;background-size:100% 100%`)}}};
+ Promise.race([prep(),new Promise(r=>setTimeout(r,8000))]).then(()=>{if(!fin)raf=requestAnimationFrame(frame)});
  return finish}
 
 function cupNew(pr){const nx=LG[pr.tier],pl=[],me=rnd(16),pn=String(pr.name).toLowerCase();
