@@ -1161,7 +1161,7 @@ function startGame(deck,humanFirst,opDeck){const d2=opDeck||autoBuild(randomCivs
  return G}
 /* ---------- career: profiles + tier-1 starter deck ---------- */
 const CAR_KEY='dm_career',CAR_MAX=8,CAR_START_ELO=1000;
-const LG=[{n:'Bronze',min:0,fl:0,c:'#cd7f32'},{n:'Silver',min:1100,fl:1000,c:'#c9d3e6'},{n:'Gold',min:1300,fl:1200,c:'#ffc94a'},{n:'Emerald',min:1500,fl:1400,c:'#3ddc84'},{n:'Master',min:1700,fl:1600,c:'#c77dff'},{n:'Challenger',min:1900,fl:1800,c:'#ff5d8f'}],CUP_MIN=10,CAR_RWD=5,CH_N=50;
+const LG=[{n:'Bronze',min:0,fl:0,c:'#cd7f32'},{n:'Silver',min:1100,fl:1000,c:'#c9d3e6'},{n:'Gold',min:1300,fl:1200,c:'#ffc94a'},{n:'Emerald',min:1500,fl:1400,c:'#3ddc84'},{n:'Master',min:1700,fl:1600,c:'#c77dff'},{n:'Challenger',min:1900,fl:1800,c:'#ff5d8f'}],CUP_MIN=10,CAR_RWD=5,CH_N=50,CH_MIN=250;
 const TEST_NAME='acrometral',isTester=x=>!!x&&String(x.name||'').trim().toLowerCase()===TEST_NAME,curPr=()=>{const id=(G&&G.career&&G.career.id)||(ui&&ui.world&&ui.world.id);return CAR.profiles.find(x=>x.id===id)};
 const gNames=()=>{const c=G&&G.career;return{me:(c&&c.me)||'You',op:(c&&c.on)||'Kage'}},ini=n=>String([...String(n).trim()][0]||'?').toUpperCase();
 const DVN=['','I','II','III','IV'],lgName=x=>LG[x.tier-1].n+(x.tier>=6?'':' '+DVN[x.dv]);
@@ -1191,19 +1191,20 @@ const cupReady=x=>x.tier<6&&x.dv===1&&x.dm>=CUP_MIN&&x.cd<1;
 /* Challenger: a Top-50 board = 49 simulated players + you */
 function chLadder(pr){const pn=String(pr.name||'').toLowerCase(),gs=shuffle([...Array(25).fill('m'),...Array(24).fill('f')]),
  nm={m:shuffle(NPC_M.filter(n=>n.toLowerCase()!==pn)),f:shuffle(NPC_F.filter(n=>n.toLowerCase()!==pn))},av={m:shuffle(Array.from({length:AVN.m},(_,i)=>i)),f:shuffle(Array.from({length:AVN.f},(_,i)=>i))},out=[];
- for(let k=0;k<CH_N-1;k++){const g=gs.pop();let n=nm[g].pop();if(!n)n=(g==='f'?'Aria':'Kai')+(k+2);const a=av[g].length?av[g].pop():rnd(AVN[g]);out.push({n,g,av:a,p:Math.max(120,1600-k*28+rnd(21)-10)})}
+ for(let k=0;k<CH_N-1;k++){const g=gs.pop();let n=nm[g].pop();if(!n)n=(g==='f'?'Aria':'Kai')+(k+2);const a=av[g].length?av[g].pop():rnd(AVN[g]);out.push({n,g,av:a,p:Math.max(CH_MIN+10,1600-k*26+rnd(21)-10)})}
  return out}
 const chBoard=pr=>{const b=(pr.lad||[]).map(p=>({n:p.n,g:p.g,av:p.av,p:p.p}));b.push({n:pr.name,g:pr.g,av:pr.av,p:pr.sg,me:1});b.sort((x,y)=>y.p-x.p||(x.me?1:0)-(y.me?1:0));return b};
 const chRank=pr=>chBoard(pr).findIndex(p=>p.me)+1;
-const chDrift=pr=>{for(const p of pr.lad||[])p.p=Math.max(100,p.p+rnd(27)-12)};
+const chDrift=pr=>{for(const p of pr.lad||[])p.p=Math.max(CH_MIN+10,p.p+rnd(27)-12)};
 /* one ranked result -> {ev:'promo'|'demo'|null, d:shown change}; updates pr.dv/sg/dm/pt */
 function sgApply(pr,win,E){const d0=win?Math.round(18+7*(1-E)):-Math.round(15+5*E),b=pr.sg;let ev=null;
- if(pr.tier>=6)pr.sg=Math.max(0,pr.sg+d0);
+ if(pr.tier>=6){pr.sg=Math.max(0,pr.sg+d0);
+  if(pr.sg<CH_MIN){if(pr.pt>0)pr.sg=CH_MIN;else{pr.tier=5;pr.dv=1;pr.sg=75;pr.dm=0;pr.pt=3;pr.cd=0;pr.lad=undefined;ev='drop'}}}
  else{const s=pr.sg+d0;if(pr.dv===1)pr.dm++;
   if(win&&s>=100){if(pr.dv>1){pr.dv--;pr.sg=Math.max(10,s-100);pr.dm=0;pr.pt=3;ev='promo'}else pr.sg=100}
   else if(!win&&s<0){if(pr.pt>0)pr.sg=0;else if(pr.dv<4){pr.dv++;pr.sg=75;pr.dm=0;ev='demo'}else pr.sg=0}
   else pr.sg=Math.max(0,Math.min(100,s))}
- if(pr.pt>0&&ev!=='promo')pr.pt--;
+ if(pr.pt>0&&ev!=='promo'&&ev!=='drop')pr.pt--;
  return{ev,d:ev?d0:pr.sg-b}}
 const carLocked=(pr,c)=>tierOf(c)>pr.tier;
 function carDeckErr(pr){if(pr.deck.length!==40)return 'Your deck needs exactly 40 cards ('+pr.deck.length+'/40).';
@@ -1974,7 +1975,7 @@ function vOv(){const o=ui.ov;if(!o)return vZoom();
   <div class="wph">${WPN.map((n,i)=>`<button class="${!WS.auto&&WS.phase===i?'on':WS.auto&&cl===i?'now':''}" data-act="wph" data-v="${i}">${wSvg(i===3)}<span>${n}</span></button>`).join('')}</div>
   <p class="muted">Morning 05–11 · Noon 11–16 · Afternoon 16–20 · Night 20–05</p><button data-act="cuts2" style="margin-top:6px">Cut-in animations: ${ui.cut?'On':'Off'}</button></div></div>`}
  if(o.t==='arena'){const pr=CAR.profiles.find(x=>x.id===(ui.world&&ui.world.id));if(!pr)return '';const L=LG[pr.tier-1],ch=pr.tier>=6,ready=cupReady(pr),pct=Math.max(0,Math.min(100,pr.sg));
-  const sub=ch?`Leaderboard rank <b style="color:var(--fg)">#${chRank(pr)}</b> of ${CH_N}`:pr.dv===1?`Division I matches: <b style="color:var(--fg)">${Math.min(pr.dm,CUP_MIN)}/${CUP_MIN}</b>`:`Reach 100 Sigils to climb to ${L.n} ${DVN[pr.dv-1]}`;
+  const sub=ch?`Leaderboard rank <b style="color:var(--fg)">#${chRank(pr)}</b> of ${CH_N} · stay above ${CH_MIN} Sigils`:pr.dv===1?`Division I matches: <b style="color:var(--fg)">${Math.min(pr.dm,CUP_MIN)}/${CUP_MIN}</b>`:`Reach 100 Sigils to climb to ${L.n} ${DVN[pr.dv-1]}`;
   const cupT=ch?'':pr.cup?'<b style="color:#ffd53d">Promotion Cup in progress</b>':ready?'<b style="color:#58d68d">Promotion Cup unlocked</b>':pr.cd>0?`Cup retry unlocks after ${pr.cd} more ranked match${pr.cd>1?'es':''}`:pr.dv===1?`Promotion Cup unlocks after ${CUP_MIN-Math.min(pr.dm,CUP_MIN)} more match${CUP_MIN-pr.dm>1?'es':''} in Division I`:'Reach Division I to unlock the Promotion Cup';
   return `<div class="ov"><div class="zbd" data-act="close"></div><div class="sheet" style="position:relative;border-top:3px solid ${L.c}"><div class="row"><h2 style="flex:1">ARENA</h2><button data-act="close">Close</button></div>
   <div class="row" style="margin:8px 0"><b style="font-size:22px;color:${L.c}">${lgName(pr)}</b><span class="muted" style="flex:1;text-align:right">${ESC(pr.name)} · ${pr.w}W ${pr.l}L</span></div>
@@ -2031,10 +2032,10 @@ function vOv(){const o=ui.ov;if(!o)return vZoom();
   ${b?`<div class="vc" style="${zoomStyle(b.id)}"></div>`:''}
   <div class="row" style="margin-top:22px;flex-wrap:wrap"><button class="pri" data-act="cupopen">${c.cupOver?'See bracket':'Continue'}</button><button class="out" data-act="carBack">Back to Arena</button></div></div>`}
   if(G.career){const c=G.career,pr=CAR.profiles.find(x=>x.id===c.id)||{tier:1,lw:0,pend:0,dv:4,sg:0},s0=c.s0||{t:pr.tier,dv:pr.dv,sg:pr.sg,rk:0},s1=c.s1||s0,ch=s1.t>=6,Lc=LG[s1.t-1],
-   bar=ch?'':`<div class="sgb" style="--c:${Lc.c};--a:${s0.sg}%;--b:${c.ev==='promo'?100:s1.sg}%;margin:8px 0 4px"><i></i></div>`,
+   bar=ch||c.ev==='drop'?'':`<div class="sgb" style="--c:${Lc.c};--a:${s0.sg}%;--b:${c.ev==='promo'?100:s1.sg}%;margin:8px 0 4px"><i></i></div>`,
    nm=(t,d)=>LG[t-1].n+(t>=6?'':' '+DVN[d]),
-   line=ch?`<b>Sigils ${s0.sg} → ${s1.sg}</b> (${c.sd>=0?'+':''}${c.sd})<br>Leaderboard rank #${s0.rk} → #${s1.rk}`:`<b>Sigils ${s0.sg} → ${c.ev==='promo'?s1.sg+100:c.ev==='demo'?s1.sg-100:s1.sg}</b> (${c.sd>=0?'+':''}${c.sd})`,
-   ban=c.ev==='promo'?`<div class="sgp">▲ PROMOTED · ${nm(s1.t,s1.dv)}</div>`:c.ev==='demo'?`<div class="sgp dn">▼ DEMOTED · ${nm(s1.t,s1.dv)}</div>`:'';
+   line=c.ev==='drop'?`<b>Sigils ${s0.sg} → ${s0.sg+c.sd}</b> (${c.sd})<br>Below ${CH_MIN} Sigils: you left Challenger`:ch?`<b>Sigils ${s0.sg} → ${s1.sg}</b> (${c.sd>=0?'+':''}${c.sd})<br>Leaderboard rank #${s0.rk} → #${s1.rk}`:`<b>Sigils ${s0.sg} → ${c.ev==='promo'?s1.sg+100:c.ev==='demo'?s1.sg-100:s1.sg}</b> (${c.sd>=0?'+':''}${c.sd})`,
+   ban=c.ev==='promo'?`<div class="sgp">▲ PROMOTED · ${nm(s1.t,s1.dv)}</div>`:(c.ev==='demo'||c.ev==='drop')?`<div class="sgp dn">▼ ${c.ev==='drop'?'DROPPED OUT':'DEMOTED'} · ${nm(s1.t,s1.dv)}</div>`:'';
    return `<div class="vic ${w?'':'lose'}"><div class="kick">RANKED MATCH · ${w?'WON':'LOST'} · ${nm(s0.t,s0.dv).toUpperCase()}</div><h1>${w?'Victory':'Defeat'}</h1><div class="ln"></div>
   <div style="color:var(--a100);font-size:16px;max-width:60%;line-height:1.5">${line}${bar}${ban}${c.reward?'<br><b style="color:#ffd53d">Reward unlocked: choose 1 of 3 cards</b>':''}${!ch&&s1.dv===1&&!cupReady(pr)&&pr.tier<6?`<br><span class="muted" style="font-size:13px">Division I matches: ${Math.min(pr.dm,CUP_MIN)}/${CUP_MIN}</span>`:''}${!ch&&cupReady(pr)?'<br><b style="color:#58d68d">Promotion Cup unlocked!</b>':''}</div>
   ${b?`<div class="vc" style="${zoomStyle(b.id)}"></div>`:''}
@@ -2289,5 +2290,5 @@ if(!IS_NODE){
   if(e.target.dataset.in==='q'){ui.B.q=e.target.value;ui.B.page=1;const pos=e.target.selectionStart;ui.render();const i=document.querySelector('[data-in=q]');i.focus();i.setSelectionRange(pos,pos)}});
  fetch('cards.json').then(r=>r.json()).then(j=>{CARDS=j;loadDeck();try{ui.cut=localStorage.getItem('dm_cut')!=='0'}catch(e){}ui.render()}).catch(()=>{document.getElementById('app').textContent='Failed to load cards.json'});
 }
-globalThis.__DM={sgApply,sgFix,lgEnter,chBoard,chRank,chLadder,lgName,chalView,CUP_MIN,CH_N,DVN,carSave,npcMake,cupFix,NPC_M,NPC_F,cupNew,cupPairs,cupOpp,cupAdvance,CUP_RN,carDeckErr,carFill,packCards,carLocked,LG,carResult,cupReady,careerOpp,carRewardOpts,carFix,carCards,wClock,wPhase,WS,tierOf,tier1Pool,careerDeck,carCreate,carDelete,get CAR(){return CAR},set CAR(v){CAR=v},endTurnFx,pickCr,breakShields,makeCreature,flushQ,hasKw,costOf,stBlk,evoBases,TUT,set cards(v){CARDS=v},startGame,startTurn,autoBuild,randomCivs,get G(){return G},setAuto(v){AUTO=v},ui,aiTurn,canPlay,power,OKP,FX,runFx,destroyCr,enterBf,resolveSpell,playCard,doAttack,battle,canSkill,useSkill,endTurn,canAttack,attackTargetsOf:attackTargets,rsOk,get CARDS(){return CARDS}};
+globalThis.__DM={sgApply,sgFix,lgEnter,chBoard,chRank,chLadder,lgName,chalView,CUP_MIN,CH_N,CH_MIN,DVN,carSave,npcMake,cupFix,NPC_M,NPC_F,cupNew,cupPairs,cupOpp,cupAdvance,CUP_RN,carDeckErr,carFill,packCards,carLocked,LG,carResult,cupReady,careerOpp,carRewardOpts,carFix,carCards,wClock,wPhase,WS,tierOf,tier1Pool,careerDeck,carCreate,carDelete,get CAR(){return CAR},set CAR(v){CAR=v},endTurnFx,pickCr,breakShields,makeCreature,flushQ,hasKw,costOf,stBlk,evoBases,TUT,set cards(v){CARDS=v},startGame,startTurn,autoBuild,randomCivs,get G(){return G},setAuto(v){AUTO=v},ui,aiTurn,canPlay,power,OKP,FX,runFx,destroyCr,enterBf,resolveSpell,playCard,doAttack,battle,canSkill,useSkill,endTurn,canAttack,attackTargetsOf:attackTargets,rsOk,get CARDS(){return CARDS}};
 </script>
