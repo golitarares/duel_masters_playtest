@@ -113,7 +113,23 @@ p{margin:6px 0}
 .vhud em{display:block;width:320px;height:8px;background:linear-gradient(90deg,#2a63ff,#9fbaff);box-shadow:0 0 20px #2a63ff}
 .vhud.r em{background:linear-gradient(270deg,#e0262b,#ffaaa6);box-shadow:0 0 20px #e0262b}
 #vpress{position:absolute;left:0;right:0;bottom:70px;text-align:center;font-size:44px;font-weight:700;letter-spacing:14px;color:#fff6dc;text-shadow:0 0 20px #ffb340,0 0 4px #000;opacity:0;pointer-events:none}
+.sgb{height:9px;border-radius:6px;background:var(--panel2);overflow:hidden;position:relative}.sgb i{display:block;height:100%;width:var(--b);background:linear-gradient(90deg,var(--c),#fff8);border-radius:6px;animation:sgf 1.1s .25s cubic-bezier(.2,.8,.2,1) both}
+@keyframes sgf{from{width:var(--a)}to{width:var(--b)}}
+.sgp{margin:8px 0 2px;font:700 20px 'Chakra Petch',sans-serif;letter-spacing:.12em;color:#ffd53d;text-shadow:0 0 14px rgba(255,200,60,.7);animation:sgpop .7s 1.2s cubic-bezier(.2,1.6,.4,1) both}.sgp.dn{color:#ff7d8c;text-shadow:0 0 12px rgba(255,90,110,.5)}
+@keyframes sgpop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
 #cb{position:fixed;inset:0;z-index:98;background:#07070f;overflow:hidden;touch-action:none;font-family:'Chakra Petch',sans-serif;font-weight:700;opacity:0;transition:opacity .35s;user-select:none;-webkit-user-select:none}
+.chp{position:absolute;display:flex;align-items:center;gap:8px;padding:0 10px 0 54px;box-sizing:border-box;color:#f3efff;opacity:0;animation:chin .45s both;animation-delay:calc(var(--i)*16ms + .25s)}
+.chp span{flex:1;min-width:0;font-size:14px;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 0 6px #000}
+.chp b{font-size:13px;color:#ffd98a;text-shadow:0 0 6px #000}
+.chp.me{background:linear-gradient(90deg,rgba(255,213,61,.28),rgba(255,213,61,.1));box-shadow:0 0 0 2px #ffd53d,0 0 22px rgba(255,200,60,.65);animation:chin .45s both,chme 1.6s 1s ease-in-out infinite;animation-delay:calc(var(--i)*16ms + .25s),1s;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,10px 100%,0 50%)}
+.chv{position:absolute;overflow:hidden;opacity:0;animation:chpop .7s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(var(--i)*140ms + .1s);border-radius:10px}
+.chv.me{box-shadow:0 0 0 3px #ffd53d,0 0 26px rgba(255,200,60,.8)}
+.chv .cba{border-radius:0;box-shadow:none;position:absolute;left:0;top:0}
+.chv .cn{position:absolute;left:0;right:0;bottom:0;padding:16px 8px 6px;text-align:center;background:linear-gradient(0deg,rgba(4,4,14,.92),rgba(4,4,14,0));color:#fff;text-shadow:0 0 6px #000}
+.chv .cn span{display:block;font-size:22px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chv .cn b{font-size:17px;color:#ffd98a}
+@keyframes chin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes chpop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+@keyframes chme{0%,100%{filter:brightness(1)}50%{filter:brightness(1.35)}}
 #cb.on{opacity:1}
 #cbr{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden}
 #cbst{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#0c0d1c}
@@ -154,6 +170,7 @@ p{margin:6px 0}
 .cbb{font:700 14px 'Chakra Petch',sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:0 18px;height:38px;border-radius:8px;border:1.5px solid #ffcf6b;background:rgba(255,207,107,.1);color:#fff3d6;cursor:pointer;white-space:nowrap}
 .cbb.pri{background:linear-gradient(180deg,#ffd982,#e8a93a);color:#2a1700;border-color:#fff1c2}
 .cbx{position:absolute;left:calc(10px + env(safe-area-inset-left,0px));top:calc(10px + env(safe-area-inset-top,0px));width:40px;height:40px;border-radius:50%;background:rgba(8,9,24,.8);border:1.5px solid #ffcf6b;color:#fff3d6;font:700 18px 'Chakra Petch',sans-serif;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.cbpn.tr,.sm .cbpn.tr{left:auto;transform:none;bottom:auto;top:calc(10px + env(safe-area-inset-top,0px));right:calc(10px + env(safe-area-inset-right,0px))}
 .sm .cbpn{gap:10px;padding:5px 10px;bottom:calc(4px + env(safe-area-inset-bottom,0px))}.sm .cbin b{font-size:13px}.sm .cbin span{font-size:11px}.sm .cbb{height:32px;font-size:12px;padding:0 12px}.sm .cbx{width:34px;height:34px}
 .vfl{position:absolute;inset:0;pointer-events:none;opacity:0}#vfl{background:#fff}#vvig{opacity:1;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.75) 100%)}#vblk{background:#000;opacity:1}
 #tst{position:fixed;top:50%;transform:translateY(-50%);left:max(3px,env(safe-area-inset-left,0px));z-index:25;display:flex;flex-direction:column;gap:6px}#tst button{min-height:30px;padding:3px 5px;font-size:10px;background:#3a1d22e6;border-color:#a33}#tst button:first-child{background:#173a22e6;border-color:#3a3}
@@ -1144,7 +1161,8 @@ function startGame(deck,humanFirst,opDeck){const d2=opDeck||autoBuild(randomCivs
  return G}
 /* ---------- career: profiles + tier-1 starter deck ---------- */
 const CAR_KEY='dm_career',CAR_MAX=8,CAR_START_ELO=1000;
-const LG=[{n:'Bronze',min:0,fl:0,c:'#cd7f32'},{n:'Silver',min:1100,fl:1000,c:'#c9d3e6'},{n:'Gold',min:1300,fl:1200,c:'#ffc94a'},{n:'Emerald',min:1500,fl:1400,c:'#3ddc84'},{n:'Master',min:1700,fl:1600,c:'#c77dff'}],CAR_WINS=10,CAR_RWD=5;
+const LG=[{n:'Bronze',min:0,fl:0,c:'#cd7f32'},{n:'Silver',min:1100,fl:1000,c:'#c9d3e6'},{n:'Gold',min:1300,fl:1200,c:'#ffc94a'},{n:'Emerald',min:1500,fl:1400,c:'#3ddc84'},{n:'Master',min:1700,fl:1600,c:'#c77dff'},{n:'Challenger',min:1900,fl:1800,c:'#ff5d8f'}],CUP_MIN=10,CAR_RWD=5,CH_N=50;
+const DVN=['','I','II','III','IV'],lgName=x=>LG[x.tier-1].n+(x.tier>=6?'':' '+DVN[x.dv]);
 const tierOf=c=>{if(!c||!c.ok)return 5;const p=c.t==='creature'?(c.p||0):0;if(c.evo)return c.cost<=6?3:4;
  if(c.cost<=4&&p<=5000)return 1;if(c.cost<=5&&p<=6000)return 2;if(c.cost<=6)return 3;if(c.cost<=8)return 4;return 5};
 const tier1Pool=civs=>OKP().filter(c=>tierOf(c)===1&&c.civ.every(v=>civs.includes(v)));
@@ -1156,10 +1174,35 @@ function careerDeck(civs){const pool=tier1Pool(civs);let best=null;
 const avPos=(g,n)=>{const i=(g==='m'?20:0)+n;return `background-position:${(i%10)*100/9}% ${Math.floor(i/10)*100/3}%`};
 const AVN={f:20,m:19};
 const avImg=(x,h)=>`<div class="avi" style="height:${h}px;width:${Math.round(h*252/440)}px;${avPos(x.g,x.av)}"></div>`;
-function carFix(x){x.g=x.g==='f'?'f':'m';x.av=Math.max(0,Math.min(AVN[x.g]-1,Math.floor(+x.av)||0));x.tier=Math.max(1,Math.min(5,Math.floor(+x.tier||1)));x.lw=Math.max(0,Math.floor(+x.lw||0));x.lp=Math.max(0,Math.floor(+x.lp||0));x.pend=Math.max(0,Math.floor(+x.pend||0));if(!Array.isArray(x.pk))x.pk=Array(Math.max(0,Math.floor(+x.packs||0))).fill(Math.min(5,x.tier+1));x.pk=x.pk.map(t=>Math.max(1,Math.min(5,Math.floor(+t)||2)));delete x.packs;x.cd=Math.max(0,Math.floor(+x.cd||0));if(x.cup&&!Array.isArray(x.cup.pl))x.cup=null;x.elo=Math.floor(+x.elo)||CAR_START_ELO;x.w=Math.floor(+x.w||0);x.l=Math.floor(+x.l||0);
+function carFix(x){x.g=x.g==='f'?'f':'m';x.av=Math.max(0,Math.min(AVN[x.g]-1,Math.floor(+x.av)||0));x.tier=Math.max(1,Math.min(6,Math.floor(+x.tier||1)));x.lw=Math.max(0,Math.floor(+x.lw||0));x.lp=Math.max(0,Math.floor(+x.lp||0));x.pend=Math.max(0,Math.floor(+x.pend||0));if(!Array.isArray(x.pk))x.pk=Array(Math.max(0,Math.floor(+x.packs||0))).fill(Math.min(5,x.tier+1));x.pk=x.pk.map(t=>Math.max(1,Math.min(5,Math.floor(+t)||2)));delete x.packs;x.cd=Math.max(0,Math.floor(+x.cd||0));if(x.cup&&!Array.isArray(x.cup.pl))x.cup=null;x.elo=Math.floor(+x.elo)||CAR_START_ELO;x.w=Math.floor(+x.w||0);x.l=Math.floor(+x.l||0);sgFix(x);
  if(!x.col||typeof x.col!=='object'){x.col={};for(const i of x.deck)x.col[i]=(x.col[i]||0)+1}return x}
 const carCards=x=>Object.values(x.col).reduce((a,b)=>a+b,0);
-const cupReady=x=>{const n=LG[x.tier];return !!n&&x.elo>=n.min&&x.lw>=CAR_WINS&&x.cd<1};
+/* league points (Sigils): 4 divisions per league, bar 0-100, hidden MMR (elo) */
+function sgFix(x){
+ if(x.dv===undefined||x.sg===undefined){ // migration from the old ELO-only model
+  if(x.tier>=6){x.dv=1;x.sg=Math.max(0,x.elo-1800)}else{const base=x.tier===1?CAR_START_ELO:LG[x.tier-1].min,nx=LG[x.tier].min,fr=Math.max(0,Math.min(1,(x.elo-base)/(nx-base))),b=Math.min(3,Math.floor(fr*4));x.dv=4-b;x.sg=fr>=1?100:Math.round((fr*4-b)*100)}
+  x.dm=x.dv===1?Math.min(CUP_MIN,x.lw||0):0;x.pt=0}
+ x.dv=x.tier>=6?1:Math.max(1,Math.min(4,Math.floor(+x.dv)||4));x.sg=Math.max(0,Math.floor(+x.sg)||0);if(x.tier<6)x.sg=Math.min(100,x.sg);x.dm=Math.max(0,Math.floor(+x.dm)||0);x.pt=Math.max(0,Math.floor(+x.pt)||0);
+ if(x.tier>=6&&(!Array.isArray(x.lad)||x.lad.length!==CH_N-1))x.lad=chLadder(x);
+ return x}
+const cupReady=x=>x.tier<6&&x.dv===1&&x.dm>=CUP_MIN&&x.cd<1;
+/* Challenger: a Top-50 board = 49 simulated players + you */
+function chLadder(pr){const pn=String(pr.name||'').toLowerCase(),gs=shuffle([...Array(25).fill('m'),...Array(24).fill('f')]),
+ nm={m:shuffle(NPC_M.filter(n=>n.toLowerCase()!==pn)),f:shuffle(NPC_F.filter(n=>n.toLowerCase()!==pn))},av={m:shuffle(Array.from({length:AVN.m},(_,i)=>i)),f:shuffle(Array.from({length:AVN.f},(_,i)=>i))},out=[];
+ for(let k=0;k<CH_N-1;k++){const g=gs.pop();let n=nm[g].pop();if(!n)n=(g==='f'?'Aria':'Kai')+(k+2);const a=av[g].length?av[g].pop():rnd(AVN[g]);out.push({n,g,av:a,p:Math.max(120,1600-k*28+rnd(21)-10)})}
+ return out}
+const chBoard=pr=>{const b=(pr.lad||[]).map(p=>({n:p.n,g:p.g,av:p.av,p:p.p}));b.push({n:pr.name,g:pr.g,av:pr.av,p:pr.sg,me:1});b.sort((x,y)=>y.p-x.p||(x.me?1:0)-(y.me?1:0));return b};
+const chRank=pr=>chBoard(pr).findIndex(p=>p.me)+1;
+const chDrift=pr=>{for(const p of pr.lad||[])p.p=Math.max(100,p.p+rnd(27)-12)};
+/* one ranked result -> {ev:'promo'|'demo'|null, d:shown change}; updates pr.dv/sg/dm/pt */
+function sgApply(pr,win,E){const d0=win?Math.round(18+7*(1-E)):-Math.round(15+5*E),b=pr.sg;let ev=null;
+ if(pr.tier>=6)pr.sg=Math.max(0,pr.sg+d0);
+ else{const s=pr.sg+d0;if(pr.dv===1)pr.dm++;
+  if(win&&s>=100){if(pr.dv>1){pr.dv--;pr.sg=Math.max(10,s-100);pr.dm=0;pr.pt=3;ev='promo'}else pr.sg=100}
+  else if(!win&&s<0){if(pr.pt>0)pr.sg=0;else if(pr.dv<4){pr.dv++;pr.sg=75;pr.dm=0;ev='demo'}else pr.sg=0}
+  else pr.sg=Math.max(0,Math.min(100,s))}
+ if(pr.pt>0&&ev!=='promo')pr.pt--;
+ return{ev,d:ev?d0:pr.sg-b}}
 const carLocked=(pr,c)=>tierOf(c)>pr.tier;
 function carDeckErr(pr){if(pr.deck.length!==40)return 'Your deck needs exactly 40 cards ('+pr.deck.length+'/40).';
  const o={},nn={};for(const i of pr.deck){o[i]=(o[i]||0)+1;const c=CARDS[i];nn[c.n]=(nn[c.n]||0)+1;if(!c.ok)return c.n+' has no working effect.';if(carLocked(pr,c))return c.n+' needs a higher league (Tier '+tierOf(c)+').'}
@@ -1413,11 +1456,11 @@ function cupView(pr,o){
  const goArena=()=>{cbClose();ui.screen='world';ui.ov={t:'arena'};ui.render()};
  const showUI=()=>{uiL.innerHTML='';const p=cbEl('cbpn','',uiL);const L=D.L,nm=i=>String(D.pl[i].n);
   const info=cbEl('cbin','',p);
-  if(c.over==='won'){info.innerHTML=`<b class="g">CHAMPION!</b><span>Promoted to ${ESC(LG[pr.tier-1].n)} · a Tier ${pr.tier} booster pack is waiting in the Arena</span>`;p.appendChild(btn('Back to Arena',()=>{cbClose();ui.ov=null;pr.cup=null;carSave();ui.screen='world';ui.ov={t:'arena'};ui.render()},'pri'))}
-  else if(c.over==='lost'){info.innerHTML=`<b class="r">ELIMINATED</b><span>${ESC(CB_RN[c.r])} · play ${pr.cd||3} more rank-up matches to try again</span>`;
+  if(c.over==='won'){info.innerHTML=`<b class="g">CHAMPION!</b><span>Promoted to ${ESC(LG[pr.tier-1].n)} · a Tier ${Math.min(5,pr.tier)} booster pack is waiting in the Arena</span>`;p.appendChild(btn('Back to Arena',()=>{cbClose();ui.ov=null;pr.cup=null;carSave();ui.screen='world';ui.ov={t:'arena'};ui.render()},'pri'))}
+  else if(c.over==='lost'){info.innerHTML=`<b class="r">ELIMINATED</b><span>${ESC(CB_RN[c.r])} · play ${pr.cd||3} more ranked matches to try again</span>`;
    if(!c.sim&&c.r<4)p.appendChild(btn('Watch the rest',()=>{c.sim=1;carSave();hideUI();build();hold=false;play(cbHold(c.r+1),CBC.C+4.6)}));
    p.appendChild(btn('Back to Arena',()=>{cbClose();pr.cup=null;carSave();ui.screen='world';ui.ov={t:'arena'};ui.render()},'pri'))}
-  else{const ob=cupOpp(c);info.innerHTML=`<b>${ESC(CB_RN[c.r].toUpperCase())}</b><span>You vs <i>${ESC(nm(ob))}</i> · ELO ${c.pl[ob].elo} · ${5-c.r} win${5-c.r>1?'s':''} to the title</span>`;
+  else{const ob=cupOpp(c);info.innerHTML=`<b>${ESC(CB_RN[c.r].toUpperCase())}</b><span>You vs <i>${ESC(nm(ob))}</i> · ${5-c.r} win${5-c.r>1?'s':''} to the title</span>`;
    p.appendChild(btn('Play match',()=>{const er=carDeckErr(pr);cbClose();if(er){ui.screen='world';ui.ov={t:'cmsg',m:ESC(er)+'<br>Fix it in <b>My deck</b>.'};ui.render();return}cupPlayGo(pr)},'pri'))}
   const x=cbEl('cbx','',uiL);x.textContent='✕';x.addEventListener('click',e=>{e.stopPropagation();goArena()});uiL.classList.add('on')};
  const hideUI=()=>{uiL.classList.remove('on')};
@@ -1440,6 +1483,33 @@ function cupView(pr,o){
  raf=requestAnimationFrame(loop);
  return CBV}
 
+
+/* ---------- Challenger leaderboard (Top 50) ---------- */
+const CHS=1920/1672,CHX=[[108,262],[270,413],[422,557],[565,698],[706,840],[850,984],[992,1125],[1135,1270],[1278,1417],[1425,1567]],CHY=[510,580,650,720],CHX5=[[175,355],[368,548],[561,738],[750,923],[936,1110],[1123,1300],[1312,1493]],
+ CHPOD=[[745,298,930,445],[440,320,595,448],[1082,320,1240,448]];
+function chRect(k){/* k = 0-based rank; returns [x0,y0,x1,y1] in image px */
+ if(k<3)return CHPOD[k];const j=k-3;if(j<40){const r=Math.floor(j/10),c=j%10;return [CHX[c][0],CHY[r],CHX[c][1],CHY[r]+50]}const c=j-40;return [CHX5[c][0],790,CHX5[c][1],843]}
+function chalView(pr){
+ cbClose();const B=chBoard(pr),root=document.createElement('div');root.id='cb';
+ root.innerHTML=`<div id="cbr"><div id="cbst"><div id="cbcam"></div></div><div id="cbui"></div></div>`;
+ document.body.appendChild(root);requestAnimationFrame(()=>root.classList.add('on'));
+ const q=s=>root.querySelector(s),rr=q('#cbr'),st=q('#cbst'),cam=q('#cbcam'),uiL=q('#cbui');
+ const fit=()=>{const pt=innerHeight>innerWidth*1.05,W=pt?innerHeight:innerWidth,H=pt?innerWidth:innerHeight,sc=Math.min(W/1920,H/1080);
+  rr.style.cssText=`width:${W}px;height:${H}px;transform:${pt?`translate(${innerWidth}px,0) rotate(90deg)`:'none'}`;root.classList.toggle('sm',H<500);
+  st.style.cssText=`transform:translate(${(W-1920*sc)/2}px,${(H-1080*sc)/2}px) scale(${sc})`};
+ fit();addEventListener('resize',fit);
+ const bg=document.createElement('img');bg.src='cup/challenger.webp';bg.draggable=false;cam.appendChild(bg);
+ const rk=B.findIndex(p=>p.me)+1;
+ B.forEach((p,k)=>{const [x0,y0,x1,y1]=chRect(k),X=x0*CHS,Y=y0*CHS-1,Wd=(x1-x0)*CHS,Ht=(y1-y0)*CHS;
+  if(k<3){const e=cbEl('chv'+(p.me?' me':''),`<div class="cba" style="${cbAv(p,Math.round(Wd*1.3))};left:${Math.round(-.16*Wd)}px;top:${Math.round(-.3*Wd)}px"></div><div class="cn"><span>${ESC(p.n)}</span><b>${p.p}</b></div>`,cam,`left:${X}px;top:${Y}px;width:${Wd}px;height:${Ht}px;--i:${k===0?2:k===1?0:1}`)}
+  else{const e=cbEl('chp'+(p.me?' me':''),`<span>${p.me?'YOU':ESC(p.n)}</span><b>${p.p}</b>`,cam,`left:${X}px;top:${Y}px;width:${Wd}px;height:${Ht}px;--i:${k}`)}});
+ const goBack=()=>{cbClose();ui.screen='world';ui.ov={t:'arena'};ui.render()};
+ const pn=cbEl('cbpn tr','',uiL);pn.innerHTML=`<div class="cbin"><b>CHALLENGER · TOP ${CH_N}</b><span>Your rank <i>#${rk}</i> · <i>${pr.sg}</i> Sigils</span></div>`;
+ const bt=document.createElement('button');bt.className='cbb pri';bt.textContent='Back to Arena';bt.addEventListener('click',e=>{e.stopPropagation();goBack()});pn.appendChild(bt);
+ const x=cbEl('cbx','',uiL);x.textContent='✕';x.addEventListener('click',e=>{e.stopPropagation();goBack()});setTimeout(()=>uiL.classList.add('on'),600);
+ const kd=e=>{if(e.key==='Escape')goBack()};addEventListener('keydown',kd);
+ CBV={stop(){removeEventListener('resize',fit);removeEventListener('keydown',kd);root.classList.remove('on');setTimeout(()=>root.remove(),380)}};
+ return CBV}
 function cupPlayGo(pr){const op=careerOpp(pr),ob=cupFix(pr,cupOpp(pr.cup));cupFix(pr,pr.cup.me);carSave();vsIntro({n:pr.name,g:pr.g,av:pr.av},{n:ob.n,g:ob.g,av:ob.av},()=>beginGame(pr.deck,{opDeck:op.deck,career:{id:pr.id,opElo:ob.elo,cup:true}}))}
 function cupNew(pr){const nx=LG[pr.tier],pl=[],me=rnd(32),pn=String(pr.name).toLowerCase();
  const gs=shuffle([...Array(16).fill('m'),...Array(15).fill('f')]),nm={m:shuffle(NPC_M.filter(n=>n.toLowerCase()!==pn)),f:shuffle(NPC_F.filter(n=>n.toLowerCase()!==pn))},
@@ -1455,16 +1525,18 @@ function cupAdvance(pr,win){const c=pr.cup;if(!c||c.over)return;const nxt=[];c.h
  for(const [x,y] of cupPairs(c)){if(x===c.me||y===c.me){nxt.push(win?c.me:(x===c.me?y:x))}else{const pa=1/(1+Math.pow(10,(c.pl[y].elo-c.pl[x].elo)/400));nxt.push(Math.random()<pa?x:y)}}
  if(!win){c.over='lost';c.alive=nxt;pr.cd=3;return}
  c.alive=nxt.sort((a,b)=>a-b);c.r++;
- if(c.r>=5){c.over='won';c.from=pr.tier;pr.tier=Math.min(5,pr.tier+1);pr.lw=0;pr.pk.push(pr.tier);pr.elo=Math.max(pr.elo,LG[pr.tier-1].min)}}
+ if(c.r>=5){c.over='won';c.from=pr.tier;lgEnter(pr,pr.tier+1)}}
+function lgEnter(pr,t){pr.tier=Math.min(6,t);pr.lw=0;pr.cd=0;pr.dm=0;pr.pt=3;pr.dv=pr.tier>=6?1:4;pr.sg=0;pr.pk.push(Math.min(5,pr.tier));pr.elo=Math.max(pr.elo,LG[pr.tier-1].min);if(pr.tier>=6){pr.lad=chLadder(pr);pr.sg=350}else pr.lad=undefined}
 function careerOpp(pr){const civs=randomCivs(),pool=OKP().filter(c=>tierOf(c)<=pr.tier);return{deck:autoBuild(civs,pool),elo:Math.max(0,pr.elo+rnd(151)-75)}}
 function carRewardOpts(pr){const nn={};for(const i in pr.col)nn[CARDS[i].n]=(nn[CARDS[i].n]||0)+pr.col[i];const seen=new Set();
  const mk=f=>OKP().filter(c=>f(c)&&c.civ.every(v=>pr.civs.includes(v))&&(nn[c.n]||0)<4&&!seen.has(c.n)&&seen.add(c.n));
- let r=shuffle(mk(c=>tierOf(c)===pr.tier)).slice(0,3);if(r.length<3)r=r.concat(shuffle(mk(c=>tierOf(c)<pr.tier)).slice(0,3-r.length));return r.map(c=>c.id)}
+ const ct=Math.min(5,pr.tier);let r=shuffle(mk(c=>tierOf(c)===ct)).slice(0,3);if(r.length<3)r=r.concat(shuffle(mk(c=>tierOf(c)<ct)).slice(0,3-r.length));return r.map(c=>c.id)}
 function carResult(){const c=G&&G.career;if(!c||c.done)return;c.done=true;const pr=CAR.profiles.find(x=>x.id===c.id);if(!pr)return;const win=G.winner===0;
  if(c.cup){if(pr.cup&&!pr.cup.over){c.rd=pr.cup.r;cupAdvance(pr,win);pr.cup.pa=c.rd;c.cupWin=win;c.cupOver=pr.cup.over}carSave();return}
  if(pr.cd>0)pr.cd--;
  const E=1/(1+Math.pow(10,(c.opElo-pr.elo)/400));let d=Math.round(32*((win?1:0)-E));if(win&&d<1)d=1;if(!win&&d>-1)d=-1;
  const ne=Math.max(LG[pr.tier-1].fl,pr.elo+d);c.before=pr.elo;c.after=ne;c.delta=ne-pr.elo;pr.elo=ne;pr.lp++;
+ c.s0={t:pr.tier,dv:pr.dv,sg:pr.sg,rk:pr.tier>=6?chRank(pr):0};const sr=sgApply(pr,win,E);c.ev=sr.ev;c.sd=sr.d;if(pr.tier>=6)chDrift(pr);c.s1={t:pr.tier,dv:pr.dv,sg:pr.sg,rk:pr.tier>=6?chRank(pr):0};
  if(win){pr.w++;pr.lw++;if(pr.lw%CAR_RWD===0){pr.pend++;c.reward=true}}else pr.l++;carSave()}
 function carLoad(){
 try{const j=JSON.parse(localStorage.getItem(CAR_KEY)||'null');if(j&&Array.isArray(j.profiles))return{last:j.last||null,profiles:j.profiles.filter(x=>x&&x.id&&typeof x.name==='string'&&Array.isArray(x.civs)&&x.civs.length===2&&Array.isArray(x.deck)).map(carFix)}}catch(e){}return{last:null,profiles:[]}}
@@ -1552,7 +1624,7 @@ function wPlaceMk(cwc,chc){const box=document.querySelector('.wmks');if(!box)ret
  box.querySelectorAll('.wmk').forEach(e=>{const pl=W_PL[+e.dataset.i],l=Math.round(ox+pl.x*W_W*k),t=Math.round(oy+pl.y*W_H*k);if(e._l!==l||e._t!==t){e.style.left=l+'px';e.style.top=t+'px';e._l=l;e._t=t}})}
 function vWorld(){const x=CAR.profiles.find(q=>q.id===(ui.world&&ui.world.id));const p=wPhase();
  if(ui.place){if(ui.place.ph!=='in')return '';const q=W_PL[ui.place.i];return `<div class="wtop"><button class="wb" data-act="wplaceback">‹ City</button><div class="wnm"><b>${q.t}</b><span>${q.s}</span></div></div><button class="wsun br" data-act="wset" aria-label="Time of day">${wSvg(p===3)}</button>`}
- return `<div class="wtop"><button class="wb" data-act="wback">‹ Career</button>${x?`<div class="wnm" style="flex-direction:row;align-items:center">${avImg(x,46).replace('class="avi"','class="avi wav"')}<div style="display:flex;flex-direction:column"><b>${ESC(x.name)}</b><span>${LG[x.tier-1].n} · ELO ${x.elo}</span></div></div>`:''}</div>
+ return `<div class="wtop"><button class="wb" data-act="wback">‹ Career</button>${x?`<div class="wnm" style="flex-direction:row;align-items:center">${avImg(x,46).replace('class="avi"','class="avi wav"')}<div style="display:flex;flex-direction:column"><b>${ESC(x.name)}</b><span>${lgName(x)} · ${x.sg}${x.tier>=6?'':'/100'} Sigils</span></div></div>`:''}</div>
  <button class="wsun br" data-act="wset" aria-label="Time of day">${wSvg(p===3)}</button>
  <div class="wmks">${W_PL.map((q,i)=>`<button class="wmk" data-act="wplace" data-v="${i}" data-i="${i}" style="--c:${q.c};--d:${(i*.5).toFixed(1)}s" aria-label="${q.t}"><span class="ra"></span><img src="city/mk_${q.k}.webp" alt="" draggable="false"><span class="lb"><b>${q.t}</b><span>${q.s}</span></span></button>`).join('')}</div>`}
 /* ---------- tutorial ---------- */
@@ -1739,8 +1811,8 @@ function lodScan(){if(IS_NODE)return;try{if(lodIO)lodIO.disconnect();const els=d
 function vMenu(){const n=ui.B.deck.length;
  const fsb=`${!IS_NODE&&(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen)&&!isStandalone()?'<button style="width:240px" data-act="fs">Full screen</button>':''}`;
  if(ui.sub==='career'){const ps=CAR.profiles;
-  return `<div class="center mn"><div class="kick">CAREER</div><h1>Profiles</h1><div class="muted">Bronze · ELO ${CAR_START_ELO} start</div>
-  <div class="cpl">${ps.map(x=>`<div class="cpr ${x.id===CAR.last?'on':''}" data-act="cprof" data-v="${x.id}">${avImg(x,60).replace('class="avi"','class="avi cpa"')}<div class="cpn" style="flex:1"><b>${ESC(x.name)}</b><span class="muted">${x.civs.map(c=>CIVN[c]).join(' + ')}</span></div><div class="cpe"><b>${x.elo}</b><span class="muted">ELO · ${x.w}W ${x.l}L</span></div></div>`).join('')||'<p class="muted" style="margin:6px 0">No profile yet. Create one to start your career.</p>'}</div>
+  return `<div class="center mn"><div class="kick">CAREER</div><h1>Profiles</h1><div class="muted">Start in Bronze IV · climb to Challenger</div>
+  <div class="cpl">${ps.map(x=>`<div class="cpr ${x.id===CAR.last?'on':''}" data-act="cprof" data-v="${x.id}">${avImg(x,60).replace('class="avi"','class="avi cpa"')}<div class="cpn" style="flex:1"><b>${ESC(x.name)}</b><span class="muted">${x.civs.map(c=>CIVN[c]).join(' + ')}</span></div><div class="cpe"><b style="color:${LG[x.tier-1].c}">${lgName(x)}</b><span class="muted">${x.w}W ${x.l}L</span></div></div>`).join('')||'<p class="muted" style="margin:6px 0">No profile yet. Create one to start your career.</p>'}</div>
   <button class="bg1" style="width:240px" data-act="cnew" ${ps.length>=CAR_MAX?'disabled':''}>＋ New profile</button>
   <button class="out" style="width:240px" data-act="menu">‹ Back</button>
 </div>`}
@@ -1899,20 +1971,23 @@ function vOv(){const o=ui.ov;if(!o)return vZoom();
   <p class="muted" style="margin:6px 0">${WS.auto?`Follows your device clock. Now: <b>${WPN[cl]}</b>.`:'Pick a time of day below, or turn Real time on.'}</p>
   <div class="wph">${WPN.map((n,i)=>`<button class="${!WS.auto&&WS.phase===i?'on':WS.auto&&cl===i?'now':''}" data-act="wph" data-v="${i}">${wSvg(i===3)}<span>${n}</span></button>`).join('')}</div>
   <p class="muted">Morning 05–11 · Noon 11–16 · Afternoon 16–20 · Night 20–05</p><button data-act="cuts2" style="margin-top:6px">Cut-in animations: ${ui.cut?'On':'Off'}</button></div></div>`}
- if(o.t==='arena'){const pr=CAR.profiles.find(x=>x.id===(ui.world&&ui.world.id));if(!pr)return '';const L=LG[pr.tier-1],nx=LG[pr.tier],base=pr.tier===1?CAR_START_ELO:L.min,pct=nx?Math.max(0,Math.min(100,(pr.elo-base)/(nx.min-base)*100)):100,ready=cupReady(pr);
+ if(o.t==='arena'){const pr=CAR.profiles.find(x=>x.id===(ui.world&&ui.world.id));if(!pr)return '';const L=LG[pr.tier-1],ch=pr.tier>=6,ready=cupReady(pr),pct=Math.max(0,Math.min(100,pr.sg));
+  const sub=ch?`Leaderboard rank <b style="color:var(--fg)">#${chRank(pr)}</b> of ${CH_N}`:pr.dv===1?`Division I matches: <b style="color:var(--fg)">${Math.min(pr.dm,CUP_MIN)}/${CUP_MIN}</b>`:`Reach 100 Sigils to climb to ${L.n} ${DVN[pr.dv-1]}`;
+  const cupT=ch?'':pr.cup?'<b style="color:#ffd53d">Promotion Cup in progress</b>':ready?'<b style="color:#58d68d">Promotion Cup unlocked</b>':pr.cd>0?`Cup retry unlocks after ${pr.cd} more ranked match${pr.cd>1?'es':''}`:pr.dv===1?`Promotion Cup unlocks after ${CUP_MIN-Math.min(pr.dm,CUP_MIN)} more match${CUP_MIN-pr.dm>1?'es':''} in Division I`:'Reach Division I to unlock the Promotion Cup';
   return `<div class="ov"><div class="zbd" data-act="close"></div><div class="sheet" style="position:relative;border-top:3px solid ${L.c}"><div class="row"><h2 style="flex:1">ARENA</h2><button data-act="close">Close</button></div>
-  <div class="row" style="margin:8px 0"><b style="font-size:22px;color:${L.c}">${L.n}</b><span class="muted" style="flex:1;text-align:right">${ESC(pr.name)} · ELO <b style="color:var(--fg)">${pr.elo}</b> · ${pr.w}W ${pr.l}L</span></div>
-  ${nx?`<div style="height:8px;border-radius:5px;background:var(--panel2);overflow:hidden"><div style="height:100%;width:${pct}%;background:${L.c}"></div></div><div class="muted" style="font-size:12px;margin:4px 0 8px">Next: ${nx.n} at ELO ${nx.min}</div>`:'<p class="muted">Top league.</p>'}
-  <div class="muted" style="font-size:13px;line-height:1.5">League wins: <b style="color:var(--fg)">${pr.lw}/${CAR_WINS}</b> · Reward card: <b style="color:var(--fg)">${pr.lw%CAR_RWD}/${CAR_RWD}</b> · Collection: ${carCards(pr)} cards<br>${nx?(pr.cup?'<b style="color:#ffd53d">Division Cup in progress</b>':ready?'<b style="color:#58d68d">Division Cup unlocked</b>':pr.cd>0?`Cup retry unlocks after ${pr.cd} more rank-up match${pr.cd>1?'es':''}`:`Division Cup needs ELO ${nx.min} and ${CAR_WINS} league wins`):''}</div>
-  <div class="row" style="margin-top:12px;flex-wrap:wrap">${pr.pend>0?'<button class="pri" data-act="carRwd">Choose reward ('+pr.pend+')</button>':''}<button class="pri" data-act="arenago">Rank-up match</button><button data-act="cdeck">My deck ${pr.deck.length}/40</button>${pr.pk.length>0?`<button class="pri" data-act="packopen">Open booster (${pr.pk.length})</button>`:''}${pr.tier<5?(pr.cup?'<button class="pri" data-act="cupopen">Division Cup · continue</button>':`<button ${ready?'class="pri" data-act="cupstart"':'disabled'}>Division Cup</button>`):''}</div>
-  <div class="row" style="margin-top:10px;flex-wrap:wrap"><span class="muted" style="font-size:11px">TEST:</span><button data-act="tpack" style="font-size:11px">+1 booster</button><button data-act="tpromo" style="font-size:11px">Promote</button></div></div></div>`}
+  <div class="row" style="margin:8px 0"><b style="font-size:22px;color:${L.c}">${lgName(pr)}</b><span class="muted" style="flex:1;text-align:right">${ESC(pr.name)} · ${pr.w}W ${pr.l}L</span></div>
+  ${ch?`<div class="row" style="margin-bottom:4px"><span class="muted" style="font-size:12px">SIGILS</span><b style="margin-left:auto">${pr.sg}</b></div>`:`<div class="row" style="margin-bottom:4px"><span class="muted" style="font-size:12px">SIGILS</span><b style="margin-left:auto">${pr.sg} / 100</b></div><div class="sgb" style="--c:${L.c};--a:${pct}%;--b:${pct}%"><i style="animation:none"></i></div>`}
+  <div class="muted" style="font-size:12px;margin:5px 0 8px">${sub}${pr.pt>0&&!ch?` · <span style="color:#58d68d">Demotion shield ${pr.pt}</span>`:''}</div>
+  <div class="muted" style="font-size:13px;line-height:1.5">Reward card: <b style="color:var(--fg)">${pr.lw%CAR_RWD}/${CAR_RWD}</b> wins · Collection: ${carCards(pr)} cards${cupT?'<br>'+cupT:''}</div>
+  <div class="row" style="margin-top:12px;flex-wrap:wrap">${pr.pend>0?'<button class="pri" data-act="carRwd">Choose reward ('+pr.pend+')</button>':''}<button class="pri" data-act="arenago">Ranked match</button><button data-act="cdeck">My deck ${pr.deck.length}/40</button>${pr.pk.length>0?`<button class="pri" data-act="packopen">Open booster (${pr.pk.length})</button>`:''}${ch?'<button class="pri" data-act="chal">Leaderboard</button>':(pr.cup?'<button class="pri" data-act="cupopen">Promotion Cup · continue</button>':`<button ${ready?'class="pri" data-act="cupstart"':'disabled'}>Promotion Cup</button>`)}</div>
+  <div class="row" style="margin-top:10px;flex-wrap:wrap"><span class="muted" style="font-size:11px">TEST:</span><button data-act="tpack" style="font-size:11px">+1 booster</button><button data-act="tpromo" style="font-size:11px">Promote</button><button data-act="tcup" style="font-size:11px">Cup ready</button></div></div></div>`}
  if(o.t==='cup'){const pr=CAR.profiles.find(x=>x.id===(ui.world&&ui.world.id));if(!pr||!pr.cup)return '';const c=pr.cup,ob=c.over?-1:cupOpp(c),L=LG[c.tier-1];
   const cols=[...c.hist.map((a,k)=>({k,a})),...(c.over?[]:[{k:c.r,a:c.alive}])],nm=i=>ESC(c.pl[i].n);
   const colH=({k,a})=>{const nxt=c.hist[k+1]||c.alive,fin=k===4;const list=fin?a:a.filter(i=>i>>4===0);return `<div style="min-width:78px"><div class="muted" style="font-size:10px;margin-bottom:3px">${CUP_RN[k]}</div>${list.map(i=>`<div style="font-size:11px;padding:1px 4px;margin:1px 0;border-radius:4px;white-space:nowrap;${i===c.me?'background:#ffd53d;color:#000;font-weight:700':nxt.includes(i)?'background:var(--panel2)':'opacity:.4'}">${nm(i)}</div>`).join('')}</div>`};
-  return `<div class="ov"><div class="zbd" data-act="close"></div><div class="sheet" style="position:relative;border-top:3px solid ${L.c};max-height:90%;overflow:auto"><div class="row"><h2 style="flex:1">${L.n} Division Cup</h2><button data-act="close">Close</button></div>
-  ${c.over==='won'?`<p style="color:#ffd53d"><b>Champion! Promoted to ${LG[pr.tier-1].n}.</b> A Tier ${pr.tier} booster pack is waiting in the Arena.</p><div class="row"><button class="pri" data-act="cupdone">Back to Arena</button></div>`
-  :c.over==='lost'?`<p>Eliminated in the ${CUP_RN[c.r]}. Play ${pr.cd} more rank-up matches to try again.</p><div class="row"><button class="pri" data-act="cupdone">Back to Arena</button></div>`
-  :`<p style="margin:6px 0"><b>${CUP_RN[c.r]}</b> · ${32>>c.r} players left · you need ${5-c.r} win${5-c.r>1?'s':''}</p><p class="muted" style="margin:0 0 8px">Opponent: <b style="color:var(--fg)">${nm(ob)}</b> · ELO ${c.pl[ob].elo}</p><div class="row"><button class="pri" data-act="cupplay">Play match</button></div>`}
+  return `<div class="ov"><div class="zbd" data-act="close"></div><div class="sheet" style="position:relative;border-top:3px solid ${L.c};max-height:90%;overflow:auto"><div class="row"><h2 style="flex:1">${L.n} Promotion Cup</h2><button data-act="close">Close</button></div>
+  ${c.over==='won'?`<p style="color:#ffd53d"><b>Champion! Promoted to ${LG[pr.tier-1].n}${pr.tier>=6?'':' IV'}.</b> A Tier ${Math.min(5,pr.tier)} booster pack is waiting in the Arena.</p><div class="row"><button class="pri" data-act="cupdone">Back to Arena</button></div>`
+  :c.over==='lost'?`<p>Eliminated in the ${CUP_RN[c.r]}. Play ${pr.cd} more ranked matches to try again.</p><div class="row"><button class="pri" data-act="cupdone">Back to Arena</button></div>`
+  :`<p style="margin:6px 0"><b>${CUP_RN[c.r]}</b> · ${32>>c.r} players left · you need ${5-c.r} win${5-c.r>1?'s':''}</p><p class="muted" style="margin:0 0 8px">Opponent: <b style="color:var(--fg)">${nm(ob)}</b></p><div class="row"><button class="pri" data-act="cupplay">Play match</button></div>`}
   <div style="display:flex;gap:8px;overflow-x:auto;margin-top:12px;padding-bottom:6px">${cols.map(colH).join('')}</div></div></div>`}
  if(o.t==='cmsg')return `<div class="ov"><div class="zbd" data-act="close"></div><div class="sheet" style="position:relative"><p style="line-height:1.5">${o.m}</p><div class="row"><button class="pri" data-act="close">OK</button></div></div></div>`;
  if(o.t==='pack'){const pr=CAR.profiles.find(x=>x.id===o.id);if(!pr)return '';
@@ -1922,12 +1997,12 @@ function vOv(){const o=ui.ov;if(!o)return vZoom();
   <div class="opts">${o.opts.map(i=>`<button class="opt zc" data-act="cpickgo" data-v="${i}" data-zoom="${i}">${cardDiv(i)}<span>${ESC(CARDS[i].n)}</span></button>`).join('')}</div></div></div>`;
  if(o.t==='load')return `<div class="ov" style="background:#0d1020;display:flex;align-items:center;justify-content:center"><div style="width:min(70%,420px);text-align:center"><div class="kick">DUEL MASTERS</div><h2 style="margin:8px 0 14px">${o.l}</h2><div style="height:8px;border-radius:5px;background:var(--panel2);overflow:hidden" id="ldb"><i style="display:block;height:100%;width:${o.p}%;background:linear-gradient(90deg,#8c7be0,#ffd53d)"></i></div><div id="ldp" class="muted" style="margin-top:8px;font-size:13px">${o.p}%</div></div></div>`;
  if(o.t==='wsoon'){const q=W_PL[o.i];return `<div class="ov"><div class="zbd" data-act="close"></div><div class="sheet" style="position:relative;border-top:3px solid ${q.c}"><div class="row"><h2 style="flex:1">${q.t}</h2><button data-act="close">Close</button></div><p class="muted">${q.d}</p></div></div>`}
- if(o.t==='cdel'){const x=CAR.profiles.find(q=>q.id===o.id);if(!x)return '';return `<div class="ov"><div class="sheet"><h2>Delete profile?</h2><p>“${ESC(x.name)}” (${x.elo} ELO, ${x.w}W ${x.l}L) and its deck will be removed permanently.</p>
+ if(o.t==='cdel'){const x=CAR.profiles.find(q=>q.id===o.id);if(!x)return '';return `<div class="ov"><div class="sheet"><h2>Delete profile?</h2><p>“${ESC(x.name)}” (${lgName(x)}, ${x.w}W ${x.l}L) and its deck will be removed permanently.</p>
   <div class="row"><button class="bad" data-act="cdelok" data-v="${x.id}">Delete</button><button data-act="close">Cancel</button></div></div></div>`}
  if(o.t==='cprof'){const x=CAR.profiles.find(q=>q.id===o.id);if(!x)return '';const cn={};for(const i of x.deck)cn[i]=(cn[i]||0)+1;
   const ids=Object.keys(cn).map(Number).sort((a,b)=>CARDS[a].cost-CARDS[b].cost||CARDS[a].n.localeCompare(CARDS[b].n));
   return `<div class="ov"><div class="zbd" data-act="close"></div><div class="sheet zsh"><div class="row"><h2 style="flex:1">${ESC(x.name)}</h2><button data-act="close">Close</button></div>
-  <p class="muted">${x.civs.map(c=>CIVN[c]).join(' + ')} · ${LG[x.tier-1].n} · ELO ${x.elo} · ${x.w}W ${x.l}L · ${carCards(x)} cards</p>
+  <p class="muted">${x.civs.map(c=>CIVN[c]).join(' + ')} · ${lgName(x)} · ${x.w}W ${x.l}L · ${carCards(x)} cards</p>
   <button class="pri" style="width:100%;min-height:48px;font-size:17px;letter-spacing:.06em;margin:4px 0" data-act="wenter" data-v="${x.id}">ENTER WORLD</button>
   <div class="row" style="margin:6px 0"><button class="bad" data-act="cdel" data-v="${x.id}">Delete profile</button></div>
   <div class="muted" style="margin:6px 0">Starter deck · ${x.deck.length} cards</div>
@@ -1949,15 +2024,19 @@ function vOv(){const o=ui.ov;if(!o)return vZoom();
   <div class="row"><button class="pri" data-act="autogo">Build</button><button data-act="autorand">Random</button><button data-act="close">Cancel</button></div></div></div>`
  if(o.t==='end'){const w=G.winner===0,pl=G.p[w?0:1],b=[...pl.bf].sort((a,c)=>power(c)-power(a))[0];
   if(G.career&&G.career.cup){const c=G.career,pr=CAR.profiles.find(x=>x.id===c.id)||{tier:1,pk:[]};
-   return `<div class="vic ${w?'':'lose'}"><div class="kick">DIVISION CUP · ${CUP_RN[c.rd||0].toUpperCase()}</div><h1>${w?(c.cupOver==='won'?'Champion!':'Victory'):'Eliminated'}</h1><div class="ln"></div>
-  <div style="color:var(--a100);font-size:16px;max-width:70%;line-height:1.5">${c.cupOver==='won'?`<b style="color:#ffd53d">Promoted to ${LG[pr.tier-1].n}!</b><br>A Tier ${pr.tier} booster pack was added.`:w?'You advance to the next round.':`Out of the cup. Play ${pr.cd||3} more rank-up matches to try again.`}</div>
+   return `<div class="vic ${w?'':'lose'}"><div class="kick">PROMOTION CUP · ${CUP_RN[c.rd||0].toUpperCase()}</div><h1>${w?(c.cupOver==='won'?'Champion!':'Victory'):'Eliminated'}</h1><div class="ln"></div>
+  <div style="color:var(--a100);font-size:16px;max-width:70%;line-height:1.5">${c.cupOver==='won'?`<b style="color:#ffd53d">Promoted to ${LG[pr.tier-1].n}!</b><br>A Tier ${Math.min(5,pr.tier)} booster pack was added.`:w?'You advance to the next round.':`Out of the cup. Play ${pr.cd||3} more ranked matches to try again.`}</div>
   ${b?`<div class="vc" style="${zoomStyle(b.id)}"></div>`:''}
   <div class="row" style="margin-top:22px;flex-wrap:wrap"><button class="pri" data-act="cupopen">${c.cupOver?'See bracket':'Continue'}</button><button class="out" data-act="carBack">Back to Arena</button></div></div>`}
-  if(G.career){const c=G.career,pr=CAR.profiles.find(x=>x.id===c.id)||{tier:1,lw:0,pend:0};
-   return `<div class="vic ${w?'':'lose'}"><div class="kick">RANK-UP MATCH · ${w?'WON':'LOST'}</div><h1>${w?'Victory':'Defeat'}</h1><div class="ln"></div>
-  <div style="color:var(--a100);font-size:16px;max-width:60%;line-height:1.5"><b>ELO ${c.before} → ${c.after}</b> (${c.delta>=0?'+':''}${c.delta})<br>${LG[pr.tier-1].n} league wins: ${pr.lw}/${CAR_WINS}${c.reward?'<br><b style="color:#ffd53d">Reward unlocked: choose 1 of 3 cards</b>':''}</div>
+  if(G.career){const c=G.career,pr=CAR.profiles.find(x=>x.id===c.id)||{tier:1,lw:0,pend:0,dv:4,sg:0},s0=c.s0||{t:pr.tier,dv:pr.dv,sg:pr.sg,rk:0},s1=c.s1||s0,ch=s1.t>=6,Lc=LG[s1.t-1],
+   bar=ch?'':`<div class="sgb" style="--c:${Lc.c};--a:${s0.sg}%;--b:${c.ev==='promo'?100:s1.sg}%;margin:8px 0 4px"><i></i></div>`,
+   nm=(t,d)=>LG[t-1].n+(t>=6?'':' '+DVN[d]),
+   line=ch?`<b>Sigils ${s0.sg} → ${s1.sg}</b> (${c.sd>=0?'+':''}${c.sd})<br>Leaderboard rank #${s0.rk} → #${s1.rk}`:`<b>Sigils ${s0.sg} → ${c.ev==='promo'?s1.sg+100:c.ev==='demo'?s1.sg-100:s1.sg}</b> (${c.sd>=0?'+':''}${c.sd})`,
+   ban=c.ev==='promo'?`<div class="sgp">▲ PROMOTED · ${nm(s1.t,s1.dv)}</div>`:c.ev==='demo'?`<div class="sgp dn">▼ DEMOTED · ${nm(s1.t,s1.dv)}</div>`:'';
+   return `<div class="vic ${w?'':'lose'}"><div class="kick">RANKED MATCH · ${w?'WON':'LOST'} · ${nm(s0.t,s0.dv).toUpperCase()}</div><h1>${w?'Victory':'Defeat'}</h1><div class="ln"></div>
+  <div style="color:var(--a100);font-size:16px;max-width:60%;line-height:1.5">${line}${bar}${ban}${c.reward?'<br><b style="color:#ffd53d">Reward unlocked: choose 1 of 3 cards</b>':''}${!ch&&s1.dv===1&&!cupReady(pr)&&pr.tier<6?`<br><span class="muted" style="font-size:13px">Division I matches: ${Math.min(pr.dm,CUP_MIN)}/${CUP_MIN}</span>`:''}${!ch&&cupReady(pr)?'<br><b style="color:#58d68d">Promotion Cup unlocked!</b>':''}</div>
   ${b?`<div class="vc" style="${zoomStyle(b.id)}"></div>`:''}
-  <div class="row" style="margin-top:22px;flex-wrap:wrap">${pr.pend>0?'<button class="pri" data-act="carRwd">Choose reward</button>':''}<button class="${pr.pend>0?'out':'pri'}" data-act="carAgain">Rank-up match</button><button class="out" data-act="carBack">Back to Arena</button></div></div>`}
+  <div class="row" style="margin-top:22px;flex-wrap:wrap">${pr.pend>0?'<button class="pri" data-act="carRwd">Choose reward</button>':''}<button class="${pr.pend>0?'out':'pri'}" data-act="carAgain">Ranked match</button>${cupReady(pr)&&!pr.cup?'<button class="pri" data-act="cupstart">Promotion Cup</button>':''}<button class="out" data-act="carBack">Back to Arena</button></div></div>`}
   return `<div class="vic ${w?'':'lose'}"><div class="kick">TURN ${Math.max(1,Math.ceil(G.turnNo/2))} · ${w?'DUEL WON':'DUEL LOST'}</div><h1>${w?'Victory':'Defeat'}</h1><div class="ln"></div>
   <div style="color:var(--a100);font-size:14px;max-width:60%">${w?'You broke through and won the duel.':'The rival won this duel.'}</div>
   ${b?`<div class="vc" style="${zoomStyle(b.id)}"></div>`:''}
@@ -1992,6 +2071,7 @@ async function onAct(act,el){const d=el.dataset,B=ui.B,me=G&&G.p[0];
  case 'wplaceback':{if(!ui.place||ui.place.ph!=='in')break;ui.place.ph='out';ui.ov=null;ui.render();wZoomOut(()=>{ui.place=null;ui.render()});break}
  case 'cupstart':{const pr=CAR.profiles.find(x=>x.id===(ui.world&&ui.world.id));if(!pr||!cupReady(pr)||pr.cup)break;pr.cup=cupNew(pr);pr.cup.pa=-1;carSave();ui.screen='world';ui.ov={t:'arena'};ui.render();cupView(pr);break}
  case 'cupopen':{const pr=CAR.profiles.find(x=>x.id===(ui.world&&ui.world.id));if(!pr||!pr.cup)break;ui.screen='world';ui.ov={t:'arena'};ui.render();cupView(pr);break}
+ case 'chal':{const pr=CAR.profiles.find(x=>x.id===(ui.world&&ui.world.id));if(pr&&pr.tier>=6){ui.ov=null;ui.render();chalView(pr)}break}
  case 'cupdone':{const pr=CAR.profiles.find(x=>x.id===(ui.world&&ui.world.id));if(pr){pr.cup=null;carSave()}ui.ov={t:'arena'};ui.render();break}
  case 'cupplay':{const pr=CAR.profiles.find(x=>x.id===(ui.world&&ui.world.id));if(!pr||!pr.cup||pr.cup.over)break;const er=carDeckErr(pr);if(er){ui.ov={t:'cmsg',m:ESC(er)+'<br>Fix it in <b>My deck</b>.'};ui.render();break}cupPlayGo(pr);break}
  case 'cuts2':ui.cut=!ui.cut;try{localStorage.setItem('dm_cut',ui.cut?'1':'0')}catch(e){}ui.render();break;
@@ -2030,7 +2110,7 @@ async function onAct(act,el){const d=el.dataset,B=ui.B,me=G&&G.p[0];
  case 'cfill':{const pr=CAR.profiles.find(x=>x.id===B.car);if(pr){carFill(pr);carSave()}ui.render();break}
  case 'packopen':{const pr=CAR.profiles.find(x=>x.id===(ui.world&&ui.world.id));if(pr&&pr.pk.length>0){ui.ov={t:'pack',id:pr.id,cards:null};ui.render()}break}
  case 'packciv':{const o=ui.ov,pr=CAR.profiles.find(x=>x.id===o.id);if(!pr||pr.pk.length<1||o.cards)break;const r=packCards(pr,d.v);if(!r.length)break;for(const i of r)pr.col[i]=(pr.col[i]||0)+1;pr.pk.shift();carSave();ui.ov={t:'pack',id:pr.id,cards:r,civ:d.v};ui.render();break}
- case 'tpack':case 'tpromo':{const pr=CAR.profiles.find(x=>x.id===(ui.world&&ui.world.id));if(!pr)break;if(act==='tpack')pr.pk.push(Math.min(5,pr.tier+1));else if(pr.tier<5){pr.tier++;pr.lw=0;pr.elo=Math.max(pr.elo,LG[pr.tier-1].min)}carSave();ui.render();break}
+ case 'tpack':case 'tpromo':case 'tcup':{const pr=CAR.profiles.find(x=>x.id===(ui.world&&ui.world.id));if(!pr)break;if(act==='tpack')pr.pk.push(Math.min(5,pr.tier+1));else if(act==='tcup'){if(pr.tier<6){pr.dv=1;pr.sg=100;pr.dm=CUP_MIN;pr.cd=0;pr.elo=Math.max(pr.elo,LG[pr.tier].min-100)}}else if(pr.tier<6)lgEnter(pr,pr.tier+1);carSave();ui.render();break}
  case 'rm':{const k=B.deck.indexOf(+d.v);if(k>=0)B.deck.splice(k,1);saveDeck();ui.render();break}
  case 'clear':B.deck=[];saveDeck();ui.render();break;
  case 'deck':ui.ov={t:'deck'};ui.render();break;
@@ -2207,5 +2287,5 @@ if(!IS_NODE){
   if(e.target.dataset.in==='q'){ui.B.q=e.target.value;ui.B.page=1;const pos=e.target.selectionStart;ui.render();const i=document.querySelector('[data-in=q]');i.focus();i.setSelectionRange(pos,pos)}});
  fetch('cards.json').then(r=>r.json()).then(j=>{CARDS=j;loadDeck();try{ui.cut=localStorage.getItem('dm_cut')!=='0'}catch(e){}ui.render()}).catch(()=>{document.getElementById('app').textContent='Failed to load cards.json'});
 }
-globalThis.__DM={npcMake,cupFix,NPC_M,NPC_F,cupNew,cupPairs,cupOpp,cupAdvance,CUP_RN,carDeckErr,carFill,packCards,carLocked,LG,carResult,cupReady,careerOpp,carRewardOpts,carFix,carCards,wClock,wPhase,WS,tierOf,tier1Pool,careerDeck,carCreate,carDelete,get CAR(){return CAR},set CAR(v){CAR=v},endTurnFx,pickCr,breakShields,makeCreature,flushQ,hasKw,costOf,stBlk,evoBases,TUT,set cards(v){CARDS=v},startGame,startTurn,autoBuild,randomCivs,get G(){return G},setAuto(v){AUTO=v},ui,aiTurn,canPlay,power,OKP,FX,runFx,destroyCr,enterBf,resolveSpell,playCard,doAttack,battle,canSkill,useSkill,endTurn,canAttack,attackTargetsOf:attackTargets,rsOk,get CARDS(){return CARDS}};
+globalThis.__DM={sgApply,sgFix,lgEnter,chBoard,chRank,chLadder,lgName,chalView,CUP_MIN,CH_N,DVN,carSave,npcMake,cupFix,NPC_M,NPC_F,cupNew,cupPairs,cupOpp,cupAdvance,CUP_RN,carDeckErr,carFill,packCards,carLocked,LG,carResult,cupReady,careerOpp,carRewardOpts,carFix,carCards,wClock,wPhase,WS,tierOf,tier1Pool,careerDeck,carCreate,carDelete,get CAR(){return CAR},set CAR(v){CAR=v},endTurnFx,pickCr,breakShields,makeCreature,flushQ,hasKw,costOf,stBlk,evoBases,TUT,set cards(v){CARDS=v},startGame,startTurn,autoBuild,randomCivs,get G(){return G},setAuto(v){AUTO=v},ui,aiTurn,canPlay,power,OKP,FX,runFx,destroyCr,enterBf,resolveSpell,playCard,doAttack,battle,canSkill,useSkill,endTurn,canAttack,attackTargetsOf:attackTargets,rsOk,get CARDS(){return CARDS}};
 </script>
