@@ -405,6 +405,23 @@ p{margin:6px 0}
 .arn .abt button{padding:clamp(4px,1.4cqh,10px) 6px;border-radius:999px;border:1.5px solid #6d44b0;background:linear-gradient(180deg,#2a1850,#150c2b);color:#fff;font:700 clamp(8.5px,2.8cqh,14px) Inter,system-ui,sans-serif;letter-spacing:.03em;white-space:nowrap}
 .arn .abt button:disabled{opacity:.5}
 .arn .ats{grid-column:1/-1;display:flex;gap:6px;align-items:center;font-size:10px;color:#9a8fc0}.arn .ats button{padding:2px 8px;font-size:10px;border-radius:6px}
+.achv .fr{height:90cqh}
+.achv .ahd{display:flex;align-items:center;gap:clamp(8px,2cqw,18px);width:calc(100% - 56px);margin-top:clamp(10px,4cqh,26px);align-self:flex-start}
+.achv .alv{display:flex;flex-direction:column;align-items:center;justify-content:center;width:clamp(38px,12cqh,64px);aspect-ratio:1;border-radius:50%;border:2px solid #ffb43a;background:radial-gradient(circle at 35% 30%,#6a3aa8,#1d0f38);box-shadow:0 0 14px #ff9a2e77}
+.achv .alv b{font:700 clamp(14px,5cqh,26px) Georgia,serif;color:#fff3d0;line-height:1}.achv .alv span{font-size:clamp(6px,1.8cqh,9px);color:#ffd9a0;letter-spacing:.1em}
+.achv .axp{flex:1;min-width:0}.achv .axt{display:flex;justify-content:space-between;font-size:clamp(10px,3cqh,15px);color:#e8defa}.achv .axt b{font-family:Georgia,serif;color:#fff3d0}
+.achv .axb{height:clamp(6px,1.8cqh,10px);border-radius:6px;background:#0b0716;border:1px solid #4a2f80;overflow:hidden;margin-top:3px}.achv .axb i{display:block;height:100%;background:linear-gradient(90deg,#8b5bf0,#ffc13a)}
+.achv .acn{font:700 clamp(11px,3.4cqh,17px) Georgia,serif;color:#ffe9b0;white-space:nowrap}
+.achv .alist{width:100%;flex:1;min-height:0;overflow:auto;margin-top:clamp(6px,1.6cqh,12px);display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(210px,40cqw,380px),1fr));gap:clamp(5px,1.4cqh,10px);align-content:start;padding-right:4px}
+.achv .ai{display:flex;align-items:center;gap:clamp(6px,1.4cqw,12px);padding:clamp(5px,1.4cqh,10px);border-radius:10px;border:1.5px solid #3a2a60;background:#150c2b;opacity:.85}
+.achv .ai.ok{border-color:#e0b04a;background:linear-gradient(180deg,#2a1850,#150c2b);opacity:1;box-shadow:0 0 12px #e0b04a44}
+.achv .aic{flex:none;width:clamp(28px,9cqh,46px);aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:clamp(14px,4.6cqh,24px);background:#0b0716;border:1.5px solid #6d44b0}.achv .ai.ok .aic{border-color:#ffb43a;background:radial-gradient(circle,#5a2fa8,#1d0f38)}
+.achv .aib{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.achv .aib b{font:700 clamp(10px,3.2cqh,15px) Georgia,serif;color:#fff3d0}.achv .aib span{font-size:clamp(8.5px,2.5cqh,12.5px);color:#c9bfe6;line-height:1.25}
+.achv .aib em{font-style:normal;font-size:.7em;padding:1px 5px;border-radius:4px;background:#ff5d8f;color:#fff;vertical-align:middle}
+.achv .apb{height:5px;border-radius:4px;background:#0b0716;overflow:hidden;margin-top:2px}.achv .apb i{display:block;height:100%;background:linear-gradient(90deg,#6d44b0,#b58cff)}.achv .aib small{font-size:clamp(8px,2.2cqh,11px);color:#9a8fc0}
+.achv .arw{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:1px;font-size:clamp(8.5px,2.5cqh,12.5px)}.achv .arw b{color:#9fd0ff}.achv .arw span{color:#ffe9b0}.achv .arw u{text-decoration:none;color:#5dff8a;font-weight:700}
+.wach{font-size:clamp(10px,3vw,14px)!important}.wshop .nb{font-style:normal;margin-left:2px;padding:1px 6px;border-radius:999px;background:#ff5d8f;color:#fff;font-size:.85em}
+.arn .lvl{display:inline-block;align-self:flex-start;padding:0 7px;border-radius:999px;background:#5a2fa8;color:#fff!important;font-weight:700;letter-spacing:.06em}
 .wshop{position:absolute;transform:translate(-50%,-50%);min-height:0;display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;border:2px solid #ffc94a;background:linear-gradient(180deg,#5a2fa8e6,#24104ae6);color:#fff;font:700 clamp(11px,3.4vw,15px) Georgia,serif;letter-spacing:.06em;box-shadow:0 0 18px #ffb43aaa;animation:wshp 1.8s ease-in-out infinite;z-index:3;white-space:nowrap}
 @keyframes wshp{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.07)}}
 </style>
@@ -1279,7 +1296,7 @@ function careerDeck(civs){const pool=tier1Pool(civs);let best=null;
 const avPos=(g,n)=>{const i=(g==='m'?20:0)+n;return `background-position:${(i%10)*100/9}% ${Math.floor(i/10)*100/3}%`};
 const AVN={f:20,m:19};
 const avImg=(x,h)=>`<div class="avi" style="height:${h}px;width:${Math.round(h*252/440)}px;${avPos(x.g,x.av)}"></div>`;
-function carFix(x){x.g=x.g==='f'?'f':'m';x.av=Math.max(0,Math.min(AVN[x.g]-1,Math.floor(+x.av)||0));x.tier=Math.max(1,Math.min(6,Math.floor(+x.tier||1)));x.lw=Math.max(0,Math.floor(+x.lw||0));x.lp=Math.max(0,Math.floor(+x.lp||0));x.pend=Math.max(0,Math.floor(+x.pend||0));if(!Array.isArray(x.pk))x.pk=Array(Math.max(0,Math.floor(+x.packs||0))).fill(Math.min(5,x.tier+1));x.pk=x.pk.map(t=>Math.max(1,Math.min(5,Math.floor(+t)||2)));delete x.packs;x.cd=Math.max(0,Math.floor(+x.cd||0));if(x.cup&&!Array.isArray(x.cup.pl))x.cup=null;x.elo=Math.floor(+x.elo)||CAR_START_ELO;x.cc=x.cc===undefined?PACK_PRICE[Math.min(5,x.tier)]*2:Math.max(0,Math.floor(+x.cc)||0);if(isTester(x)&&x.cc<9999)x.cc=9999;x.w=Math.floor(+x.w||0);x.l=Math.floor(+x.l||0);sgFix(x);
+function carFix(x){x.g=x.g==='f'?'f':'m';x.av=Math.max(0,Math.min(AVN[x.g]-1,Math.floor(+x.av)||0));x.tier=Math.max(1,Math.min(6,Math.floor(+x.tier||1)));x.lw=Math.max(0,Math.floor(+x.lw||0));x.lp=Math.max(0,Math.floor(+x.lp||0));x.pend=Math.max(0,Math.floor(+x.pend||0));if(!Array.isArray(x.pk))x.pk=Array(Math.max(0,Math.floor(+x.packs||0))).fill(Math.min(5,x.tier+1));x.pk=x.pk.map(t=>Math.max(1,Math.min(5,Math.floor(+t)||2)));delete x.packs;x.cd=Math.max(0,Math.floor(+x.cd||0));if(x.cup&&!Array.isArray(x.cup.pl))x.cup=null;x.elo=Math.floor(+x.elo)||CAR_START_ELO;x.st=Object.assign({cs:0,bs:0,pk:0,sp:0,ea:0,cw:0,cr:0,ce:0,fast:0,flaw:0,cb:0,mt:1,d1:0,br:99,mx:0},x.st&&typeof x.st==='object'?x.st:{});x.xp=Math.max(0,Math.floor(+x.xp||0));if(!x.ac||typeof x.ac!=='object')x.ac={};if(!Array.isArray(x.an))x.an=[];x.cc=x.cc===undefined?PACK_PRICE[Math.min(5,x.tier)]*2:Math.max(0,Math.floor(+x.cc)||0);if(isTester(x)&&x.cc<9999)x.cc=9999;x.w=Math.floor(+x.w||0);x.l=Math.floor(+x.l||0);sgFix(x);
  if(!x.col||typeof x.col!=='object'){x.col={};for(const i of x.deck)x.col[i]=(x.col[i]||0)+1}return x}
 const carCards=x=>Object.values(x.col).reduce((a,b)=>a+b,0);
 /* league points (Sigils): 4 divisions per league, bar 0-100, hidden MMR (elo) */
@@ -1317,6 +1334,32 @@ function carDeckErr(pr){if(pr.deck.length!==40)return 'Your deck needs exactly 4
 function carFill(pr){const o={},nn={};for(const i of pr.deck){o[i]=(o[i]||0)+1;const n=CARDS[i].n;nn[n]=(nn[n]||0)+1}
  const pool=shuffle(Object.keys(pr.col).map(Number).filter(i=>CARDS[i]&&CARDS[i].ok&&!carLocked(pr,CARDS[i])));
  for(let k=0;k<4&&pr.deck.length<40;k++)for(const i of pool){if(pr.deck.length>=40)break;const n=CARDS[i].n;if((o[i]||0)<pr.col[i]&&(nn[n]||0)<4){pr.deck.push(i);o[i]=(o[i]||0)+1;nn[n]=(nn[n]||0)+1}}}
+/* ===== XP, levels, achievements ===== */
+const LV_NEED=L=>100+40*(L-1);
+function lvOf(xp){let L=1,x=xp;while(x>=LV_NEED(L)){x-=LV_NEED(L);L++}return{L,x,n:LV_NEED(L)}}
+function ccAdd(pr,g){if(g>0){pr.cc+=g;pr.st.ea+=g}}
+function xpAdd(pr,n){const a=lvOf(pr.xp).L;pr.xp+=n;const b=lvOf(pr.xp).L;if(b>a)ccAdd(pr,20*(b-a));return{a,b}}
+const ACH=[
+['w1','First Blood','Win your first ranked match',1,50,20,'⚔','w'],['w5','Warming Up','Win 5 ranked matches',5,80,25,'⚔','w'],['w25','Seasoned Duelist','Win 25 ranked matches',25,150,40,'⚔','w'],['w100','Veteran','Win 100 ranked matches',100,300,80,'⚔','w'],['w250','Living Legend','Win 250 ranked matches',250,500,150,'👑','w'],
+['m10','Getting Started','Play 10 ranked matches',10,60,20,'🎴','m'],['m200','Marathon','Play 200 ranked matches',200,400,100,'🎴','m'],
+['s3','Hot Streak','Win 3 ranked matches in a row',3,80,25,'🔥','bs'],['s5','On Fire','Win 5 ranked matches in a row',5,150,40,'🔥','bs'],['s10','Unstoppable','Win 10 ranked matches in a row',10,350,100,'🔥','bs'],
+['fast','Speed Duelist','Win a ranked match within 5 of your turns',1,100,30,'⚡','fast'],['flaw','Untouchable','Win a ranked match without losing a shield',1,150,40,'🛡','flaw'],['cb','Last Stand','Win a ranked match with only 1 shield left',1,120,35,'💥','cb'],
+['t2','Silver Bound','Reach Silver league',2,100,30,'🥈','mt'],['t3','Golden Touch','Reach Gold league',3,150,45,'🥇','mt'],['t4','Emerald Eyes','Reach Emerald league',4,200,60,'💚','mt'],['t5','Master Mind','Reach Master league',5,300,90,'💜','mt'],['t6','Challenger','Reach Challenger league',6,500,150,'🏆','mt'],['d1','Almost There','Reach Division I in any league',1,100,30,'📈','d1'],
+['br10','Top 10','Reach the top 10 of the Challenger leaderboard',1,400,120,'🌟','br10'],['br1','Number One','Reach #1 on the Challenger leaderboard',1,800,250,'🥇','br1'],
+['ce','Contender','Enter a Promotion Cup',1,60,20,'🎟','ce'],['cr5','Bracket Breaker','Win 5 Promotion Cup matches',5,100,30,'🗡','cr'],['cw1','Champion','Win a Promotion Cup',1,250,80,'🏆','cw'],['cw3','Dynasty','Win 3 Promotion Cups',3,500,150,'🏆','cw'],
+['pk1','Pack Rookie','Open your first booster pack',1,40,15,'📦','pk'],['pk10','Pack Hunter','Open 10 booster packs',10,120,35,'📦','pk'],['pk50','Pack Addict','Open 50 booster packs',50,350,100,'📦','pk'],
+['c60','Collector','Own 60 cards in total',60,100,30,'🗂','cards'],['c150','Hoarder','Own 150 cards in total',150,200,60,'🗂','cards'],['u50','Variety','Own 50 different cards',50,150,45,'🃏','uniq'],['u150','Encyclopedia','Own 150 different cards',150,400,120,'📚','uniq'],
+['t4c','Rare Find','Own a Tier 4 or higher card',1,150,45,'💎','t4'],['t5c','Apex Card','Own a Tier 5 card',1,200,60,'💎','t5'],
+['mx','Saver','Hold 1,000 coins at once',1000,100,30,'🪙','mx'],['sp','Big Spender','Spend 2,000 coins in the shop',2000,150,40,'🛒','sp'],['ea','Tycoon','Earn 10,000 coins in total',10000,300,100,'💰','ea'],
+['lv5','Rookie Duelist','Reach level 5',5,100,30,'⭐','lv'],['lv10','Rising Star','Reach level 10',10,200,60,'⭐','lv'],['lv20','Elite Duelist','Reach level 20',20,400,120,'⭐','lv']
+].map(a=>({id:a[0],n:a[1],d:a[2],g:a[3],xp:a[4],cc:a[5],ic:a[6],k:a[7]}));
+function achVal(pr,a){const st=pr.st;switch(a.k){case 'w':return pr.w;case 'm':return pr.w+pr.l;case 'bs':return st.bs;case 'fast':return st.fast;case 'flaw':return st.flaw;case 'cb':return st.cb;case 'mt':return st.mt;case 'd1':return st.d1;
+ case 'br10':return st.br<=10?1:0;case 'br1':return st.br<=1?1:0;case 'ce':return st.ce;case 'cr':return st.cr;case 'cw':return st.cw;case 'pk':return st.pk;
+ case 'cards':{let n=0;for(const i in pr.col)n+=pr.col[i];return n}case 'uniq':{let n=0;for(const i in pr.col)if(pr.col[i]>0)n++;return n}
+ case 't4':case 't5':{const m=a.k==='t4'?4:5;for(const i in pr.col)if(pr.col[i]>0&&CARDS[i]&&tierOf(CARDS[i])>=m)return 1;return 0}
+ case 'mx':return st.mx;case 'sp':return st.sp;case 'ea':return st.ea;case 'lv':return lvOf(pr.xp).L}return 0}
+function achCheck(pr){const out=[];let ch=true;pr.st.mt=Math.max(pr.st.mt,Math.min(6,pr.tier));if(pr.dv===1||pr.tier>=6)pr.st.d1=1;
+ while(ch){ch=false;pr.st.mx=Math.max(pr.st.mx,pr.cc);for(const a of ACH){if(pr.ac[a.id])continue;if(achVal(pr,a)>=a.g){pr.ac[a.id]=1;pr.an.push(a.id);xpAdd(pr,a.xp);ccAdd(pr,a.cc);out.push(a);ch=true}}}return out}
 function packCards(pr,civ,tt){const t=tt||(pr.pk.length?pr.pk[0]:Math.min(5,pr.tier+1)),nn={};for(const i in pr.col){const n=CARDS[i].n;nn[n]=(nn[n]||0)+pr.col[i]}
  const mk=f=>OKP().filter(c=>c.civ.includes(civ)&&f(c)&&(nn[c.n]||0)<4);let r=[],seen=new Set();
  for(const f of [c=>tierOf(c)===t,c=>tierOf(c)<t&&tierOf(c)>=t-1,c=>tierOf(c)<t]){for(const c of shuffle(mk(f))){if(r.length>=5)break;if(!seen.has(c.n)){seen.add(c.n);r.push(c.id)}}if(r.length>=5)break}return r}
@@ -1341,8 +1384,8 @@ function pkParticles(k,n,scale){return Array.from({length:n},(_,i)=>{const a=i/n
  return `<div class="a" style="left:0;top:0;width:${pkPx(size)};height:${pkPx(size)};margin:${pkPx(-size/2)} 0 0 ${pkPx(-size/2)};border-radius:var(--pr);background:var(--pbg);border:var(--pb);box-shadow:0 0 10px var(--el);--x0:${pkPx(x0)};--y0:${pkPx(y0)};--x1:${pkPx(x1)};--y1:${pkPx(y1)};--s0:${s0};--s1:${s1};--rot:${rot};animation:pkfx ${pkR(1.1,2).toFixed(2)}s cubic-bezier(.2,.6,.3,1) ${((scale<1?.3:0)+pkR(0,.5)).toFixed(2)}s both"></div>`}).join('')}
 const shopOk=(pr,t)=>isTester(pr)||pr.tier>=t;
 const pkCan=(pr,tier)=>pr.pk.includes(tier)||pr.cc>=PACK_PRICE[tier];
-function pkBuy(pr,tier,civ){if(!pkCan(pr,tier))return null;const ids=packCards(pr,civ,tier);if(!ids.length)return null;const k=pr.pk.indexOf(tier);if(k>=0)pr.pk.splice(k,1);else pr.cc-=PACK_PRICE[tier];
- const nw=ids.map(i=>!(pr.col[i]>0));for(const i of ids)pr.col[i]=(pr.col[i]||0)+1;carSave();return{ids,nw}}
+function pkBuy(pr,tier,civ){if(!pkCan(pr,tier))return null;const ids=packCards(pr,civ,tier);if(!ids.length)return null;const k=pr.pk.indexOf(tier);if(k>=0)pr.pk.splice(k,1);else{pr.cc-=PACK_PRICE[tier];pr.st.sp+=PACK_PRICE[tier]}pr.st.pk++;
+ const nw=ids.map(i=>!(pr.col[i]>0));for(const i of ids)pr.col[i]=(pr.col[i]||0)+1;achCheck(pr);carSave();return{ids,nw}}
 let PKV=null;
 function pkClose(){if(PKV){PKV.stop();PKV=null}}
 function pkOpen(pr,tier,civ0){
@@ -1733,13 +1776,16 @@ function carRewardOpts(pr){const nn={};for(const i in pr.col)nn[CARDS[i].n]=(nn[
  const ct=Math.min(5,pr.tier);let r=shuffle(mk(c=>tierOf(c)===ct)).slice(0,3);if(r.length<3)r=r.concat(shuffle(mk(c=>tierOf(c)<ct)).slice(0,3-r.length));return r.map(c=>c.id)}
 function carResult(){const c=G&&G.career;if(!c||c.done)return;c.done=true;const pr=CAR.profiles.find(x=>x.id===c.id);if(!pr)return;const win=G.winner===0;
  if(c.cup){if(pr.cup&&!pr.cup.over){c.rd=pr.cup.r;const t0=Math.min(5,pr.tier);cupAdvance(pr,win);pr.cup.pa=c.rd;c.cupWin=win;c.cupOver=pr.cup.over;
-   if(win){let g=Math.round(PACK_PRICE[t0]/3);if(c.cupOver==='won')g+=PACK_PRICE[t0]+PACK_PRICE[Math.min(5,pr.tier)];c.cc=g;pr.cc+=g;pr.cup.lastCc=g}}carSave();return}
+   if(win){let g=Math.round(PACK_PRICE[t0]/3);if(c.cupOver==='won')g+=PACK_PRICE[t0]+PACK_PRICE[Math.min(5,pr.tier)];c.cc=g;ccAdd(pr,g);pr.cup.lastCc=g;pr.st.cr++;if(c.cupOver==='won')pr.st.cw++}
+   c.xp=win?(c.cupOver==='won'?240:40):10;const xr=xpAdd(pr,c.xp);c.lv0=xr.a;c.lv1=xr.b;c.ach=achCheck(pr)}carSave();return}
  if(pr.cd>0)pr.cd--;
  const E=1/(1+Math.pow(10,(c.opElo-pr.elo)/400));let d=Math.round(32*((win?1:0)-E));if(win&&d<1)d=1;if(!win&&d>-1)d=-1;
  const ne=Math.max(LG[pr.tier-1].fl,pr.elo+d);c.before=pr.elo;c.after=ne;c.delta=ne-pr.elo;pr.elo=ne;pr.lp++;
  c.s0={t:pr.tier,dv:pr.dv,sg:pr.sg,rk:pr.tier>=6?chRank(pr):0};const sr=sgApply(pr,win,E);c.ev=sr.ev;c.sd=sr.d;if(pr.tier>=6)chDrift(pr);c.s1={t:pr.tier,dv:pr.dv,sg:pr.sg,rk:pr.tier>=6?chRank(pr):0};
  if(win){pr.w++;pr.lw++;if(pr.lw%CAR_RWD===0){pr.pend++;c.reward=true}}else pr.l++;
- const t5=Math.min(5,c.s0.t),wc=WIN_CC[t5];let g=win?wc:Math.round(wc/4);if(pr.tier>=6&&c.s0.rk>c.s1.rk)g+=50*(c.s0.rk-c.s1.rk);c.cc=g;pr.cc+=g;carSave()}
+ const t5=Math.min(5,c.s0.t),wc=WIN_CC[t5];let g=win?wc:Math.round(wc/4);if(pr.tier>=6&&c.s0.rk>c.s1.rk)g+=50*(c.s0.rk-c.s1.rk);c.cc=g;ccAdd(pr,g);
+ const st=pr.st;st.cs=win?st.cs+1:0;st.bs=Math.max(st.bs,st.cs);if(win){const sh=G.p[0].shields.length;if(G.turnNo<=10)st.fast++;if(sh>=5)st.flaw++;if(sh<=1)st.cb++}
+ if(pr.tier>=6)st.br=Math.min(st.br,chRank(pr));c.xp=win?30:10;const xr=xpAdd(pr,c.xp);c.lv0=xr.a;c.lv1=xr.b;c.ach=achCheck(pr);carSave()}
 function carLoad(){
 try{const j=JSON.parse(localStorage.getItem(CAR_KEY)||'null');if(j&&Array.isArray(j.profiles))return{last:j.last||null,profiles:j.profiles.filter(x=>x&&x.id&&typeof x.name==='string'&&Array.isArray(x.civs)&&x.civs.length===2&&Array.isArray(x.deck)).map(carFix)}}catch(e){}return{last:null,profiles:[]}}
 function carSave(){try{localStorage.setItem(CAR_KEY,JSON.stringify({v:1,last:CAR.last,profiles:CAR.profiles}))}catch(e){}}
@@ -1821,13 +1867,13 @@ if(!IS_NODE)document.addEventListener('visibilitychange',()=>{if(!document.hidde
 const wSvg=n=>n?'<svg viewBox="0 0 24 24" width="26" height="26" fill="#cfd8ff"><path d="M21 14.5A9 9 0 0 1 9.5 3 9 9 0 1 0 21 14.5z"/></svg>':'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#ffd36b" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5" fill="#ffd36b"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>';
 /* places: x,y = fraction of the city image (same 16:9 frame as the canvas) */
 const W_PL=[{k:'arena',t:'ARENA',s:'Ranked duels',x:.516,y:.098,c:'#ffc94a',d:'Ranked duels against other players. Coming soon.'},{k:'home',t:'MY HOME',s:'Profile & deck',x:.611,y:.349,c:'#5cb8ff',d:'Your profile, stats and deck. Coming soon.'},{k:'shop',t:'CARD SHOP',s:'Booster packs',x:.381,y:.525,c:'#b58cff',d:'Buy and trade cards. Coming soon.'},{k:'park',t:'PARK',s:'Casual games',x:.893,y:.145,c:'#58d68d',d:'Relaxed casual games, no rating at stake. Coming soon.'}];
-function wPlaceShop(cwc,chc){const b=document.querySelector('.wshop');if(!b)return;const k=Math.max(cwc/W_W,chc/W_H),l=Math.round((cwc-W_W*k)/2+.305*W_W*k),t=Math.round((chc-W_H*k)/2+.575*W_H*k);if(b._l!==l||b._t!==t){b.style.left=l+'px';b.style.top=t+'px';b._l=l;b._t=t}}
+function wPlaceShop(cwc,chc){const k=Math.max(cwc/W_W,chc/W_H);document.querySelectorAll('.wshop').forEach(b=>{const fx=b.classList.contains('wach')?[.84,.41]:[.305,.575],l=Math.round((cwc-W_W*k)/2+fx[0]*W_W*k),t=Math.round((chc-W_H*k)/2+fx[1]*W_H*k);if(b._l!==l||b._t!==t){b.style.left=l+'px';b.style.top=t+'px';b._l=l;b._t=t}})}
 function wPlaceMk(cwc,chc){const box=document.querySelector('.wmks');if(!box)return;const k=Math.max(cwc/W_W,chc/W_H),ox=(cwc-W_W*k)/2,oy=(chc-W_H*k)*.08,sz=Math.round(Math.max(46,Math.min(80,cwc*.043)));
  if(box._sz!==sz){box.style.setProperty('--s',sz+'px');box._sz=sz}
  box.querySelectorAll('.wmk').forEach(e=>{const pl=W_PL[+e.dataset.i],l=Math.round(ox+pl.x*W_W*k),t=Math.round(oy+pl.y*W_H*k);if(e._l!==l||e._t!==t){e.style.left=l+'px';e.style.top=t+'px';e._l=l;e._t=t}})}
 function vWorld(){const x=CAR.profiles.find(q=>q.id===(ui.world&&ui.world.id));const p=wPhase();
- if(ui.place){if(ui.place.ph!=='in')return '';const q=W_PL[ui.place.i];return `<div class="wtop"><button class="wb" data-act="wplaceback">‹ City</button><div class="wnm"><b>${q.t}</b><span>${q.s}</span></div></div><button class="wsun br" data-act="wset" aria-label="Time of day">${wSvg(p===3)}</button>${q.k==='shop'?'<button class="wshop" data-act="shopui" style="left:-999px;top:-999px">🃏 CARD SHOP</button>':''}`}
- return `<div class="wtop"><button class="wb" data-act="wback">‹ Career</button>${x?`<div class="wnm" style="flex-direction:row;align-items:center">${avImg(x,46).replace('class="avi"','class="avi wav"')}<div style="display:flex;flex-direction:column"><b>${ESC(x.name)}</b><span>${lgName(x)} · ${x.sg}${x.tier>=6?'':'/100'} Sigils · 🪙 ${CC_FMT(x.cc)}</span></div></div>`:''}</div>
+ if(ui.place){if(ui.place.ph!=='in')return '';const q=W_PL[ui.place.i];return `<div class="wtop"><button class="wb" data-act="wplaceback">‹ City</button><div class="wnm"><b>${q.t}</b><span>${q.s}</span></div></div><button class="wsun br" data-act="wset" aria-label="Time of day">${wSvg(p===3)}</button>${q.k==='shop'?`<button class="wshop" data-act="shopui" style="left:-999px;top:-999px">🃏 CARD SHOP</button><button class="wshop wach" data-act="achui" style="left:-999px;top:-999px">🏆 ACHIEVEMENTS${x&&x.an.length?` <i class="nb">${x.an.length}</i>`:''}</button>`:''}`}
+ return `<div class="wtop"><button class="wb" data-act="wback">‹ Career</button>${x?`<div class="wnm" style="flex-direction:row;align-items:center">${avImg(x,46).replace('class="avi"','class="avi wav"')}<div style="display:flex;flex-direction:column"><b>${ESC(x.name)}</b><span>${lgName(x)} · ${x.sg}${x.tier>=6?'':'/100'} Sigils · LV ${lvOf(x.xp).L} · 🪙 ${CC_FMT(x.cc)}</span></div></div>`:''}</div>
  <button class="wsun br" data-act="wset" aria-label="Time of day">${wSvg(p===3)}</button>
  <div class="wmks">${W_PL.map((q,i)=>`<button class="wmk" data-act="wplace" data-v="${i}" data-i="${i}" style="--c:${q.c};--d:${(i*.5).toFixed(1)}s" aria-label="${q.t}"><span class="ra"></span><img src="city/mk_${q.k}.webp" alt="" draggable="false"><span class="lb"><b>${q.t}</b><span>${q.s}</span></span></button>`).join('')}</div>`}
 /* ---------- tutorial ---------- */
@@ -2015,7 +2061,7 @@ function vMenu(){const n=ui.B.deck.length;
  const fsb=`${!IS_NODE&&(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen)&&!isStandalone()?'<button style="width:240px" data-act="fs">Full screen</button>':''}`;
  if(ui.sub==='career'){const ps=CAR.profiles;
   return `<div class="center mn"><div class="kick">CAREER</div><h1>Profiles</h1><div class="muted">Start in Bronze IV · climb to Challenger</div>
-  <div class="cpl">${ps.map(x=>`<div class="cpr ${x.id===CAR.last?'on':''}" data-act="cprof" data-v="${x.id}">${avImg(x,60).replace('class="avi"','class="avi cpa"')}<div class="cpn" style="flex:1"><b>${ESC(x.name)}</b><span class="muted">${x.civs.map(c=>CIVN[c]).join(' + ')}</span></div><div class="cpe"><b style="color:${LG[x.tier-1].c}">${lgName(x)}</b><span class="muted">${x.w}W ${x.l}L</span></div></div>`).join('')||'<p class="muted" style="margin:6px 0">No profile yet. Create one to start your career.</p>'}</div>
+  <div class="cpl">${ps.map(x=>`<div class="cpr ${x.id===CAR.last?'on':''}" data-act="cprof" data-v="${x.id}">${avImg(x,60).replace('class="avi"','class="avi cpa"')}<div class="cpn" style="flex:1"><b>${ESC(x.name)}</b><span class="muted">${x.civs.map(c=>CIVN[c]).join(' + ')}</span></div><div class="cpe"><b style="color:${LG[x.tier-1].c}">${lgName(x)}</b><span class="muted">LV ${lvOf(x.xp).L} · ${x.w}W ${x.l}L</span></div></div>`).join('')||'<p class="muted" style="margin:6px 0">No profile yet. Create one to start your career.</p>'}</div>
   <button class="bg1" style="width:240px" data-act="cnew" ${ps.length>=CAR_MAX?'disabled':''}>＋ New profile</button>
   <button class="out" style="width:240px" data-act="menu">‹ Back</button>
 </div>`}
@@ -2185,11 +2231,17 @@ function vOv(){const o=ui.ov;if(!o)return vZoom();
   <div class="amn"><button class="pri" data-act="arenago">⚔ Ranked Match</button><button data-act="cdeck">🂠 My Deck <small>${pr.deck.length}/40</small></button>${ch?'<button data-act="chal">🏆 Leaderboard</button>':''}${pr.pend>0?`<button class="pri" data-act="carRwd">🎁 Choose Reward <small>${pr.pend}</small></button>`:''}<button disabled>🎁 Season Rewards <small>soon</small></button><button disabled>🕘 Match History <small>soon</small></button></div>
   <div class="alg"><h4>LEAGUES</h4>${[5,4,3,2,1,0].map(i=>`<div class="${i===pr.tier-1?'on':''}">${gem(LG[i].c)}<span>${LG[i].n}</span></div>`).join('')}</div>
   <div class="aem">${emb}</div>
-  <div class="apn"><div class="apl"><b>${ESC(pr.name)}</b><span>${pr.w}W · ${pr.l}L</span><span class="co"><i></i>${CC_FMT(pr.cc)}</span></div>
+  <div class="apn"><div class="apl"><b>${ESC(pr.name)}</b><span class="lvl">LV ${lvOf(pr.xp).L}</span><span>${pr.w}W · ${pr.l}L</span><span class="co"><i></i>${CC_FMT(pr.cc)}</span></div>
    <div class="apr"><div class="asg"><span>SIGILS</span><b>${ch?pr.sg:pr.sg+' / 100'}</b></div>${ch?'':`<div class="sgb" style="--c:${L.c};--a:${pct}%;--b:${pct}%"><i style="animation:none"></i></div>`}
     <ul><li>${sub}${pr.pt>0&&!ch?` · <span style="color:#58d68d">Demotion shield ${pr.pt}</span>`:''}</li><li>Reward card: <b>${pr.lw%CAR_RWD}/${CAR_RWD}</b> wins · Collection: ${carCards(pr)} cards</li>${cupT?`<li>${cupT}</li>`:''}</ul></div>
    <div class="abt"><button class="pri" data-act="arenago">⚔ RANKED MATCH</button><button data-act="cdeck">🂠 MY DECK (${pr.deck.length}/40)</button>${cupBtn}</div>
    ${isTester(pr)?`<div class="ats">TEST <button data-act="tcoin">+9999 coins</button><button data-act="tpromo">Promote</button><button data-act="tdemote">Demote</button><button data-act="tcup">Cup ready</button></div>`:''}</div></div>`}
+ if(o.t==='ach'){const pr=CAR.profiles.find(x=>x.id===(ui.world&&ui.world.id));if(!pr)return '';const lv=lvOf(pr.xp),nw=o.nw||[],f=o.f||'all',done=ACH.filter(a=>pr.ac[a.id]).length;
+  const list=ACH.filter(a=>f==='all'||(f==='done')===!!pr.ac[a.id]).sort((a,b)=>(!!pr.ac[b.id])-(!!pr.ac[a.id])||0);
+  return `<div class="ov csv achv"><div class="zbd" data-act="close"></div><div class="fr"><div class="ttl"><b>ACHIEVEMENTS</b></div><button class="xb" data-act="close" aria-label="Close">✕</button>
+  <div class="ahd"><div class="alv"><b>${lv.L}</b><span>LEVEL</span></div><div class="axp"><div class="axt"><b>${ESC(pr.name)}</b><span>${lv.x} / ${lv.n} XP</span></div><div class="axb"><i style="width:${Math.round(lv.x/lv.n*100)}%"></i></div></div><div class="acn">🏆 ${done}/${ACH.length}</div></div>
+  <div class="tiers" style="margin-top:6px">${[['all','All'],['todo','In progress'],['done','Unlocked']].map(t=>`<button class="${f===t[0]?'on':''}" data-act="achf" data-v="${t[0]}">${t[1]}</button>`).join('')}</div>
+  <div class="alist">${list.map(a=>{const v=Math.min(a.g,achVal(pr,a)),ok=!!pr.ac[a.id];return `<div class="ai ${ok?'ok':''}"><div class="aic">${ok?a.ic:'🔒'}</div><div class="aib"><b>${ESC(a.n)}${nw.includes(a.id)?' <em>NEW</em>':''}</b><span>${ESC(a.d)}</span>${ok?'':`<div class="apb"><i style="width:${Math.round(v/a.g*100)}%"></i></div><small>${CC_FMT(v)} / ${CC_FMT(a.g)}</small>`}</div><div class="arw"><b>+${a.xp} XP</b><span>+${a.cc} 🪙</span>${ok?'<u>✓</u>':''}</div></div>`}).join('')||'<p class="muted" style="text-align:center">Nothing here yet.</p>'}</div></div></div>`}
  if(o.t==='cup'){const pr=CAR.profiles.find(x=>x.id===(ui.world&&ui.world.id));if(!pr||!pr.cup)return '';const c=pr.cup,ob=c.over?-1:cupOpp(c),L=LG[c.tier-1];
   const cols=[...c.hist.map((a,k)=>({k,a})),...(c.over?[]:[{k:c.r,a:c.alive}])],nm=i=>ESC(c.pl[i].n);
   const colH=({k,a})=>{const nxt=c.hist[k+1]||c.alive,fin=k===4;const list=fin?a:a.filter(i=>i>>4===0);return `<div style="min-width:78px"><div class="muted" style="font-size:10px;margin-bottom:3px">${CUP_RN[k]}</div>${list.map(i=>`<div style="font-size:11px;padding:1px 4px;margin:1px 0;border-radius:4px;white-space:nowrap;${i===c.me?'background:#ffd53d;color:#000;font-weight:700':nxt.includes(i)?'background:var(--panel2)':'opacity:.4'}">${nm(i)}</div>`).join('')}</div>`};
@@ -2239,7 +2291,7 @@ function vOv(){const o=ui.ov;if(!o)return vZoom();
  if(o.t==='end'){const w=G.winner===0,pl=G.p[w?0:1],b=[...pl.bf].sort((a,c)=>power(c)-power(a))[0];
   if(G.career&&G.career.cup){const c=G.career,pr=CAR.profiles.find(x=>x.id===c.id)||{tier:1,pk:[]};
    return `<div class="vic ${w?'':'lose'}"><div class="kick">PROMOTION CUP · ${CUP_RN[c.rd||0].toUpperCase()}</div><h1>${w?(c.cupOver==='won'?'Champion!':'Victory'):'Eliminated'}</h1><div class="ln"></div>
-  <div style="color:var(--a100);font-size:16px;max-width:70%;line-height:1.5">${c.cupOver==='won'?`<b style="color:#ffd53d">Promoted to ${LG[pr.tier-1].n}!</b><br>Tier ${Math.min(5,pr.tier)} packs are now available in the Card Shop.<br><b style="color:#ffd24a">+${CC_FMT(c.cc||0)} 🪙 coins</b>`:w?`You advance to the next round.<br><b style="color:#ffd24a">+${CC_FMT(c.cc||0)} 🪙 coins</b>`:`Out of the cup. Play ${pr.cd||3} more ranked matches to try again.`}</div>
+  <div style="color:var(--a100);font-size:16px;max-width:70%;line-height:1.5">${c.cupOver==='won'?`<b style="color:#ffd53d">Promoted to ${LG[pr.tier-1].n}!</b><br>Tier ${Math.min(5,pr.tier)} packs are now available in the Card Shop.<br><b style="color:#ffd24a">+${CC_FMT(c.cc||0)} 🪙 coins</b>`:w?`You advance to the next round.<br><b style="color:#ffd24a">+${CC_FMT(c.cc||0)} 🪙 coins</b>`:`Out of the cup. Play ${pr.cd||3} more ranked matches to try again.`}${c.xp?`<br><span style="color:#9fd0ff">+${c.xp} XP</span>${c.lv1>c.lv0?` · <b style="color:#ffe9b0">Level ${c.lv1}!</b> (+${20*(c.lv1-c.lv0)} 🪙)`:''}`:''}${(c.ach||[]).map(a=>`<br><span style="color:#ffd53d">🏆 ${ESC(a.n)} · +${a.xp} XP · +${a.cc} 🪙</span>`).join('')}</div>
   ${b?`<div class="vc" style="${zoomStyle(b.id)}"></div>`:''}
   <div class="row" style="margin-top:22px;flex-wrap:wrap"><button class="pri" data-act="cupopen">${c.cupOver?'See bracket':'Continue'}</button><button class="out" data-act="carBack">Back to Arena</button></div></div>`}
   if(G.career){const c=G.career,pr=CAR.profiles.find(x=>x.id===c.id)||{tier:1,lw:0,pend:0,dv:4,sg:0},s0=c.s0||{t:pr.tier,dv:pr.dv,sg:pr.sg,rk:0},s1=c.s1||s0,ch=s1.t>=6,Lc=LG[s1.t-1],
@@ -2248,7 +2300,7 @@ function vOv(){const o=ui.ov;if(!o)return vZoom();
    line=c.ev==='drop'?`<b>Sigils ${s0.sg} → ${s0.sg+c.sd}</b> (${c.sd})<br>Below ${CH_MIN} Sigils: you left Challenger`:ch?`<b>Sigils ${s0.sg} → ${s1.sg}</b> (${c.sd>=0?'+':''}${c.sd})<br>Leaderboard rank #${s0.rk} → #${s1.rk}`:`<b>Sigils ${s0.sg} → ${c.ev==='promo'?s1.sg+100:c.ev==='demo'?s1.sg-100:s1.sg}</b> (${c.sd>=0?'+':''}${c.sd})`,
    ban=c.ev==='promo'?`<div class="sgp">▲ PROMOTED · ${nm(s1.t,s1.dv)}</div>`:(c.ev==='demo'||c.ev==='drop')?`<div class="sgp dn">▼ ${c.ev==='drop'?'DROPPED OUT':'DEMOTED'} · ${nm(s1.t,s1.dv)}</div>`:'';
    return `<div class="vic ${w?'':'lose'}"><div class="kick">RANKED MATCH · ${w?'WON':'LOST'} · ${nm(s0.t,s0.dv).toUpperCase()}</div><h1>${w?'Victory':'Defeat'}</h1><div class="ln"></div>
-  <div style="color:var(--a100);font-size:16px;max-width:60%;line-height:1.5">${line}${bar}${ban}${c.cc?`<br><b style="color:#ffd24a">+${CC_FMT(c.cc)} 🪙 coins</b>`:''}${c.reward?'<br><b style="color:#ffd53d">Reward unlocked: choose 1 of 3 cards</b>':''}${!ch&&s1.dv===1&&!cupReady(pr)&&pr.tier<6?`<br><span class="muted" style="font-size:13px">Division I matches: ${Math.min(pr.dm,CUP_MIN)}/${CUP_MIN}</span>`:''}${!ch&&cupReady(pr)?'<br><b style="color:#58d68d">Promotion Cup unlocked!</b>':''}</div>
+  <div style="color:var(--a100);font-size:16px;max-width:60%;line-height:1.5">${line}${bar}${ban}${c.cc?`<br><b style="color:#ffd24a">+${CC_FMT(c.cc)} 🪙 coins</b>`:''}${c.xp?`<br><span style="color:#9fd0ff">+${c.xp} XP</span>${c.lv1>c.lv0?` · <b style="color:#ffe9b0">Level ${c.lv1}!</b> (+${20*(c.lv1-c.lv0)} 🪙)`:''}`:''}${(c.ach||[]).map(a=>`<br><span style="color:#ffd53d">🏆 ${ESC(a.n)} · +${a.xp} XP · +${a.cc} 🪙</span>`).join('')}${c.reward?'<br><b style="color:#ffd53d">Reward unlocked: choose 1 of 3 cards</b>':''}${!ch&&s1.dv===1&&!cupReady(pr)&&pr.tier<6?`<br><span class="muted" style="font-size:13px">Division I matches: ${Math.min(pr.dm,CUP_MIN)}/${CUP_MIN}</span>`:''}${!ch&&cupReady(pr)?'<br><b style="color:#58d68d">Promotion Cup unlocked!</b>':''}</div>
   ${b?`<div class="vc" style="${zoomStyle(b.id)}"></div>`:''}
   <div class="row" style="margin-top:22px;flex-wrap:wrap">${pr.pend>0?'<button class="pri" data-act="carRwd">Choose reward</button>':''}<button class="${pr.pend>0?'out':'pri'}" data-act="carAgain">Ranked match</button>${cupReady(pr)&&!pr.cup?'<button class="pri" data-act="cupstart">Promotion Cup</button>':''}<button class="out" data-act="carBack">Back to Arena</button></div></div>`}
   return `<div class="vic ${w?'':'lose'}"><div class="kick">TURN ${Math.max(1,Math.ceil(G.turnNo/2))} · ${w?'DUEL WON':'DUEL LOST'}</div><h1>${w?'Victory':'Defeat'}</h1><div class="ln"></div>
@@ -2278,12 +2330,12 @@ async function onAct(act,el){const d=el.dataset,B=ui.B,me=G&&G.p[0];
  case 'ccivs':{const s2=ui.ov.sel,k=s2.indexOf(d.v);if(k>=0)s2.splice(k,1);else{s2.push(d.v);if(s2.length>2)s2.shift()}ui.render();break}
  case 'ccreate':{const o=ui.ov;const pr=carCreate(o.name,o.sel,{g:o.g,av:o.av});ui.ov=pr?{t:'cprof',id:pr.id}:null;ui.render();break}
  case 'cprof':CAR.last=d.v;carSave();ui.ov={t:'cprof',id:d.v};ui.render();break;
- case 'wenter':{if(ui.ov&&ui.ov.t==='load')break;CAR.last=d.v;carSave();{const pp=CAR.profiles.find(x=>x.id===d.v);if(pp)vsLoad(`vs_${pp.g}.webp`)}wLoadSet();ui.world={id:d.v};const go=()=>{ui.place=null;wPlzReset();ui.screen='world';ui.ov=null;ui.render()};
+ case 'wenter':{if(ui.ov&&ui.ov.t==='load')break;CAR.last=d.v;carSave();{const pp=CAR.profiles.find(x=>x.id===d.v);if(pp){vsLoad(`vs_${pp.g}.webp`);achCheck(pp);carSave()}}wLoadSet();ui.world={id:d.v};const go=()=>{ui.place=null;wPlzReset();ui.screen='world';ui.ov=null;ui.render()};
   if(WLD.loaded||IS_NODE)go();else{ui.ov={t:'load',p:0,l:'Loading your city…'};ui.render();wLoadAll(go)}break}
  case 'wback':ui.screen='menu';ui.sub='career';ui.ov=null;CAR=carLoad();ui.render();break;
  case 'wplace':{if(ui.place)break;const i=+d.v;ui.place={i,ph:'zoom'};ui.ov=null;ui.render();wZoomIn(i,()=>{if(!ui.place||ui.place.i!==i)return;ui.place.ph='in';ui.ov=W_PL[i].k==='arena'?{t:'arena'}:W_PL[i].k==='shop'?null:{t:'wsoon',i};ui.render()});break}
  case 'wplaceback':{if(!ui.place||ui.place.ph!=='in')break;ui.place.ph='out';ui.ov=null;ui.render();wZoomOut(()=>{ui.place=null;ui.render()});break}
- case 'cupstart':{const pr=CAR.profiles.find(x=>x.id===(ui.world&&ui.world.id));if(!pr||!cupReady(pr)||pr.cup)break;pr.cup=cupNew(pr);pr.cup.pa=-1;carSave();ui.screen='world';ui.ov={t:'arena'};ui.render();cupView(pr);break}
+ case 'cupstart':{const pr=CAR.profiles.find(x=>x.id===(ui.world&&ui.world.id));if(!pr||!cupReady(pr)||pr.cup)break;pr.cup=cupNew(pr);pr.cup.pa=-1;pr.st.ce++;achCheck(pr);carSave();ui.screen='world';ui.ov={t:'arena'};ui.render();cupView(pr);break}
  case 'cupopen':{const pr=CAR.profiles.find(x=>x.id===(ui.world&&ui.world.id));if(!pr||!pr.cup)break;ui.screen='world';ui.ov={t:'arena'};ui.render();cupView(pr);break}
  case 'chal':{const pr=CAR.profiles.find(x=>x.id===(ui.world&&ui.world.id));if(pr&&pr.tier>=6){ui.ov=null;ui.render();chalView(pr)}break}
  case 'cupdone':{const pr=CAR.profiles.find(x=>x.id===(ui.world&&ui.world.id));if(pr){pr.cup=null;carSave()}ui.ov={t:'arena'};ui.render();break}
@@ -2322,6 +2374,8 @@ async function onAct(act,el){const d=el.dataset,B=ui.B,me=G&&G.p[0];
  case 'cdeck':{const pr=CAR.profiles.find(x=>x.id===(ui.world&&ui.world.id));if(!pr)break;B.car=pr.id;B.deck=pr.deck;B.civ='all';B.q='';B.page=1;ui.screen='builder';ui.ov=null;ui.render();break}
  case 'cdback':B.car=null;B.deck=[];loadDeck();ui.screen='world';ui.ov={t:'arena'};ui.render();break;
  case 'cfill':{const pr=CAR.profiles.find(x=>x.id===B.car);if(pr){carFill(pr);carSave()}ui.render();break}
+ case 'achui':{if(ui.place&&ui.place.ph==='in'&&!ui.ov){const pr=CAR.profiles.find(x=>x.id===(ui.world&&ui.world.id));if(!pr)break;achCheck(pr);const nw=pr.an.slice();pr.an=[];carSave();ui.ov={t:'ach',f:'all',nw};ui.render()}break}
+ case 'achf':{if(ui.ov&&ui.ov.t==='ach'){ui.ov.f=d.v;ui.render()}break}
  case 'shopui':{if(ui.place&&ui.place.ph==='in'&&!ui.ov){ui.ov={t:'shop'};ui.render()}break}
  case 'shoptier':{if(ui.ov&&ui.ov.t==='shop'){ui.ov.tier=+d.v;ui.render()}break}
  case 'shopbuy':{const o=ui.ov,pr=CAR.profiles.find(x=>x.id===(ui.world&&ui.world.id));if(!pr||!o||o.t!=='shop')break;const T=o.tier||Math.min(5,pr.tier);if(!shopOk(pr,T)||!CIVS.includes(d.v)||!pkCan(pr,T))break;pkOpen(pr,T,d.v);break}
@@ -2504,5 +2558,5 @@ if(!IS_NODE){
   if(e.target.dataset.in==='q'){ui.B.q=e.target.value;ui.B.page=1;const pos=e.target.selectionStart;ui.render();const i=document.querySelector('[data-in=q]');i.focus();i.setSelectionRange(pos,pos)}});
  fetch('cards.json').then(r=>r.json()).then(j=>{CARDS=j;loadDeck();try{ui.cut=localStorage.getItem('dm_cut')!=='0'}catch(e){}ui.render()}).catch(()=>{document.getElementById('app').textContent='Failed to load cards.json'});
 }
-globalThis.__DM={sgApply,sgFix,lgEnter,chBoard,chRank,chLadder,lgName,chalView,CUP_MIN,CH_N,CH_MIN,DVN,carSave,npcMake,cupFix,NPC_M,NPC_F,cupNew,cupPairs,cupOpp,cupAdvance,CUP_RN,carDeckErr,carFill,packCards,carLocked,PACK_PRICE,WIN_CC,pkCan,LG,carResult,cupReady,careerOpp,carRewardOpts,carFix,carCards,wClock,wPhase,WS,tierOf,tier1Pool,careerDeck,carCreate,carDelete,get CAR(){return CAR},set CAR(v){CAR=v},endTurnFx,pickCr,breakShields,makeCreature,flushQ,hasKw,costOf,stBlk,evoBases,TUT,set cards(v){CARDS=v},startGame,startTurn,autoBuild,randomCivs,get G(){return G},setAuto(v){AUTO=v},ui,aiTurn,canPlay,power,OKP,FX,runFx,destroyCr,enterBf,resolveSpell,playCard,doAttack,battle,canSkill,useSkill,endTurn,canAttack,attackTargetsOf:attackTargets,rsOk,get CARDS(){return CARDS}};
+globalThis.__DM={ACH,lvOf,achCheck,achVal,xpAdd,LV_NEED,sgApply,sgFix,lgEnter,chBoard,chRank,chLadder,lgName,chalView,CUP_MIN,CH_N,CH_MIN,DVN,carSave,npcMake,cupFix,NPC_M,NPC_F,cupNew,cupPairs,cupOpp,cupAdvance,CUP_RN,carDeckErr,carFill,packCards,carLocked,PACK_PRICE,WIN_CC,pkCan,LG,carResult,cupReady,careerOpp,carRewardOpts,carFix,carCards,wClock,wPhase,WS,tierOf,tier1Pool,careerDeck,carCreate,carDelete,get CAR(){return CAR},set CAR(v){CAR=v},endTurnFx,pickCr,breakShields,makeCreature,flushQ,hasKw,costOf,stBlk,evoBases,TUT,set cards(v){CARDS=v},startGame,startTurn,autoBuild,randomCivs,get G(){return G},setAuto(v){AUTO=v},ui,aiTurn,canPlay,power,OKP,FX,runFx,destroyCr,enterBf,resolveSpell,playCard,doAttack,battle,canSkill,useSkill,endTurn,canAttack,attackTargetsOf:attackTargets,rsOk,get CARDS(){return CARDS}};
 </script>
