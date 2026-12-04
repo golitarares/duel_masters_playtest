@@ -1869,7 +1869,7 @@ function wLoadAll(done){if(IS_NODE||WLD.loaded){done();return}
  Promise.all(tasks.concat(mk)).then(async()=>{const jobs=[];for(let i=0;i<W_NCL;i++)for(let k=0;k<5;k++)jobs.push([i,k]);let n=0;
   for(const[i,k] of jobs){try{wSprite(i,k)}catch(e){}P.spr=++n/jobs.length;upd();if(n%4===0)await new Promise(r=>setTimeout(r,0))}
   WLD.ready=!WLD.fail;WLD.loaded=true;wPlzPreload();setTimeout(done,200)})}
-const W_PI={arena:['pl_arena'],shop:['pl_shop'],home:[0,1,2,3].map(i=>'pl_home'+i),park:[0,1,2,3].map(i=>'pl_park'+i)},W_ZD=1.8;
+const W_PI={arena:['pl_arena2'],shop:['pl_shop'],home:[0,1,2,3].map(i=>'pl_home'+i),park:[0,1,2,3].map(i=>'pl_park'+i)},W_ZD=1.8;
 function wPlzSet(k){const el=document.getElementById('plz');if(!el)return;if(el._k!==k){el.innerHTML=W_PI[k].map(n=>`<img src="city/${n}.jpg" alt="" draggable="false">`).join('')+(k==='arena'?arenaFx():'');el._k=k}wPlzSync()}
 /* Arena scene: animated spotlight beams + camera flashes over pl_arena.jpg (1671x941 coords) */
 let _afx='';
@@ -2816,8 +2816,8 @@ function vOv(){const o=ui.ov;if(!o)return vZoom();
   const P=(x,y,w,h)=>`left:${(x/16.73).toFixed(3)}%;top:${(y/9.4).toFixed(3)}%;width:${(w/16.73).toFixed(3)}%;height:${(h/9.4).toFixed(3)}%`,RY=[272,320,366,415,464,509];
   const cupL=ch?'LEADERBOARD':pr.cup?'CUP · CONTINUE':ready?'PROMOTION CUP':'PROMOTION CUP 🔒',cupA=ch?'chal':pr.cup?'cupopen':ready?'cupstart':'',nx=[];
   if(pr.pend>0)nx.push(`<button class="xtra" data-act="carRwd"><span>🎁 Choose Reward</span><small>${pr.pend}</small></button>`);
-  return `<div class="ov arn"><div class="zbd" data-act="close"></div><div class="ahud"><div class="abg"></div>
-  <button class="hb" data-act="close" aria-label="Close" style="${P(1560,0,113,112)}"></button>
+  return `<div class="ov arn"><div class="zbd"></div><div class="ahud"><div class="abg"></div>
+  <button class="hb" data-act="wplaceback" aria-label="Leave arena" style="${P(1560,0,113,112)}"></button>
   <button class="hb" data-act="wplaceback" aria-label="Back to city" style="${P(10,8,160,100)}"></button>
   <button class="hb" data-act="arenago" aria-label="Ranked Match" style="${P(44,226,398,70)}"></button>
   <button class="hb" data-act="cdeck" aria-label="My Deck" style="${P(48,304,390,60)}"></button><div class="mdk" style="${P(340,324,82,28)}">${pr.deck.length}/40</div>
